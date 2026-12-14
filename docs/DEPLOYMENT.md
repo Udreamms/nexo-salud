@@ -13,10 +13,10 @@ Un mismo repositorio, varios destinos. En Vercel se crean **dos proyectos** cone
   - `FIREBASE_PROJECT_ID=<tu proyecto>`
   - `FIREBASE_SERVICE_ACCOUNT=<JSON completo de la cuenta de servicio>`
 
-## 2. Web en Vercel (proyecto `nexo-web`)
+## 2. Web en Vercel (proyecto `nexo-frontend`)
 
-- **Root Directory:** `web`, con la misma opción de incluir archivos fuera del directorio raíz.
-- `web/vercel.json` define install/build.
+- **Root Directory:** `frontend`, con la misma opción de incluir archivos fuera del directorio raíz.
+- `frontend/vercel.json` define install/build.
 - **Variable:** `BACKEND_URL=https://<dominio-del-backend>`.
 
 ## 3. Firebase (reglas, índices y functions)

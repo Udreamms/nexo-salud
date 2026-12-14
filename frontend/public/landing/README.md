@@ -1,6 +1,6 @@
 # Landings de campaña (v1)
 
-Dos versiones HTML autocontenidas de la landing de Nexo Salud para campañas de Meta y Google. Ambas usan el mismo diseño del sitio original (`legacy/web-nexo/`).
+Dos versiones HTML autocontenidas de la landing de Nexo Salud para campañas de Meta y Google. Ambas usan el mismo diseño del sitio original (`legacy/web-nexo/` en la raíz del repo).
 
 | Carpeta | Qué hace | Qué necesita para salir |
 | --- | --- | --- |
