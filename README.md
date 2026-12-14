@@ -3,17 +3,17 @@
 Plataforma para comparar y cotizar planes de Isapre. Monorepo TypeScript con npm workspaces: una API central que usan la web, la app Android y la app iOS.
 
 ```
- web (Next.js) ──┐
- android (Expo) ─┼──▶ backend (API /api/v1) ──▶ Firestore
- ios (Expo) ─────┘            ▲
-                              └── functions (Cloud Functions, triggers y tareas)
+ frontend (Next.js) ──┐
+ android (Expo) ──────┼──▶ backend (API /api/v1) ──▶ Firestore
+ ios (Expo) ──────────┘            ▲
+                                   └── functions (Cloud Functions, triggers y tareas)
 ```
 
 ## Estructura
 
 | Carpeta | Responsabilidad | Se despliega en |
 | --- | --- | --- |
-| [`web/`](web) | Sitio y plataforma web: Next.js 15 + React 19, organizado por *features*. | Vercel (proyecto 1) |
+| [`frontend/`](frontend) | Todo lo web: sitio Next.js 15 + React 19 organizado por *features*, y las landings de campaña en `public/landing/` (`/landing/simple` y `/landing/con-planes`). | Vercel (proyecto 1, Root Directory `frontend`) |
 | [`backend/`](backend) | API Express versionada (`/api/v1`): helmet, CORS con lista blanca, rate limit, validación Zod, auth con Firebase ID tokens. | Vercel (proyecto 2) |
 | [`android/`](android) | App Android (React Native + Expo, TypeScript). | Google Play |
 | [`ios/`](ios) | App iOS (React Native + Expo, TypeScript). | App Store |
@@ -32,7 +32,7 @@ Node.js 20 o superior.
 
 ```bash
 npm install
-npm run dev            # web en http://localhost:3000
+npm run dev            # frontend en http://localhost:3000
 npm run dev:backend    # API en http://localhost:4000
 npm run dev:android    # app Android con Expo (requiere Android Studio o un dispositivo)
 npm run dev:ios        # app iOS con Expo (requiere macOS con Xcode o Expo Go)
