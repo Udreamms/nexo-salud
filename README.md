@@ -9,6 +9,8 @@ Plataforma para comparar y cotizar planes de Isapre. Monorepo TypeScript con npm
                                    └── functions (Cloud Functions, triggers y tareas)
 ```
 
+Lo que falta para la v1 está en [PENDIENTES.md](PENDIENTES.md).
+
 ## Estructura
 
 | Carpeta | Responsabilidad | Se despliega en |
@@ -21,6 +23,7 @@ Plataforma para comparar y cotizar planes de Isapre. Monorepo TypeScript con npm
 | [`shared/`](shared) | Tipos y reglas de negocio puras (7%, factores de edad, ranking). | (librería) |
 | [`functions/`](functions) | Cloud Functions de Firebase. | Firebase |
 | [`firebase/`](firebase) | Reglas de Firestore/Storage, índices y emuladores. | Firebase |
+| [`integraciones/`](integraciones) | Script de Google Apps Script que guarda los leads de la landing en una Google Sheet y avisa a la asesora. | Google Sheets |
 | [`docs/`](docs) | Arquitectura, seguridad y despliegue. | |
 | [`legacy/`](legacy) | Maquetas HTML originales (solo referencia). | |
 
