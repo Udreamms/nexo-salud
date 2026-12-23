@@ -224,14 +224,24 @@ details[open] summary::after { content: '–'; }
 <div class="nx-hero-form" style="flex: 1 1 440px; max-width: 540px; min-width: 0; background: #F6F4F0; padding: 30px 40px 26px"><div class="nx-movil-tit" style="display: none; flex-direction: column; gap: 10px; margin-bottom: 22px"><p style="margin: 0; font-weight: 500; font-size: 31px; line-height: 1.1; letter-spacing: -0.03em; color: #1C1F3A">Sácale el <strong style="font-weight: 800">máximo</strong> <span style="background: linear-gradient(90deg, #2B2459 0%, #5A4F9E 55%, #8A7FC6 100%); -webkit-background-clip: text; background-clip: text; color: transparent">a tu 7% de salud.</span></p><p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: #4B4E63">Comparamos las 7 Isapres y te mostramos qué plan te da más cobertura.</p></div><div id="cotizar" onclick="{{onInicio}}" style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: #4A418A"><span>{{pasoTit}}</span><span>PASO {{pasoNum}} DE 3</span></span><div style="height: 4px; border-radius: 2px; background: #E4E0D8"><div style="height: 4px; border-radius: 2px; width: {{progreso}}; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); transition: width .4s"></div></div></div>
 <sc-if value="{{paso1}}">
+<span style="font-size: 24px; font-weight: 500; color: #1C1F3A; letter-spacing: -0.01em">¿Dónde te enviamos tu comparación?</span>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">Tu nombre<input type="text" autocomplete="given-name" value="{{nombre}}" onchange="{{onNombre}}" placeholder="Ej: Ignacia Fernández" style="font: inherit; font-size: 16px; font-weight: 500; color: #1C1F3A; padding: 12px; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">Tu WhatsApp<span style="display: flex; align-items: center; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF; padding-left: 12px"><span style="font-size: 16px; font-weight: 500; white-space: nowrap">+56 9</span><input type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-local" value="{{fono}}" onchange="{{onFono}}" placeholder="1234 5678" aria-label="Número de WhatsApp, 8 dígitos después de +56 9" style="flex: 1 1 auto; min-width: 0; font: inherit; font-size: 16px; padding: 12px 10px; border: 0; outline: none; background: transparent; color: #1C1F3A"></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #4B4E63; cursor: pointer"><input type="checkbox" onchange="{{onAcepta}}" style="width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; accent-color: #4A418A"><span>Acepto que Nexo y una asesora registrada me contacten por WhatsApp sobre mi cotización, según la <a href="#privacidad" onclick="{{onPrivacidad}}" style="color: #4A418A; text-decoration: underline; text-underline-offset: 2px">política de privacidad</a>.</span></label>
+<div style="display: flex; gap: 10px">
+<sc-if value="{{ok3}}"><button type="button" onclick="{{onContacto}}" class="nx-cta" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; cursor: pointer; box-shadow: 0 10px 24px rgba(43,36,89,0.28)">Siguiente paso →</button></sc-if>
+<sc-if value="{{!ok3}}"><button type="button" disabled="" aria-disabled="true" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; opacity: 0.38; cursor: not-allowed">Siguiente paso →</button></sc-if></div>
+<span style="font-size: 13px; color: #6E7085">{{ayuda3}}</span>
+</sc-if>
+<sc-if value="{{paso2}}">
 <span style="font-size: 24px; font-weight: 500; color: #1C1F3A; letter-spacing: -0.01em">Cuéntanos tu situación</span>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">¿Dónde estás hoy?<select value="{{prevision}}" onchange="{{onPrevision}}" style="font: inherit; font-size: 16px; font-weight: 500; color: #1C1F3A; padding: 12px; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF"><option value="">Elige tu Isapre o Fonasa</option><sc-for list="{{previsiones}}" as="o"><option value="{{o}}">{{o}}</option></sc-for></select></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">Tu sueldo líquido aproximado<select value="{{rango}}" onchange="{{onRango}}" style="font: inherit; font-size: 16px; font-weight: 500; color: #1C1F3A; padding: 12px; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF"><option value="">Elige un rango</option><sc-for list="{{rangos}}" as="o"><option value="{{o}}">{{o}}</option></sc-for></select></label>
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">¿Qué es lo más importante para ti?<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px"><sc-for list="{{prefs}}" as="o"><button type="button" onclick="{{o.on}}" style="font: inherit; font-size: 14px; border-radius: 12px; cursor: pointer; font-weight: 500; padding: 10px 8px; {{o.estilo}}">{{o.t}}</button></sc-for></div></div>
-<sc-if value="{{ok1}}"><button type="button" onclick="{{a2}}" class="nx-cta" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; cursor: pointer">Siguiente paso →</button></sc-if>
+<sc-if value="{{ok1}}"><button type="button" onclick="{{onSituacion}}" class="nx-cta" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; cursor: pointer">Siguiente paso →</button></sc-if>
 <sc-if value="{{!ok1}}"><button type="button" disabled="" aria-disabled="true" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; opacity: 0.38; cursor: not-allowed">Siguiente paso →</button></sc-if>
 </sc-if>
-<sc-if value="{{paso2}}">
+<sc-if value="{{paso3}}">
 <span style="font-size: 24px; font-weight: 500; color: #1C1F3A; letter-spacing: -0.01em">¿A quién quieres proteger?</span>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><sc-for list="{{grupos}}" as="g"><button type="button" onclick="{{g.on}}" style="font: inherit; font-size: 14.5px; border-radius: 12px; cursor: pointer; font-weight: 500; padding: 10px 14px; text-align: left; {{g.estilo}}">{{g.t}}</button></sc-for></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">Edades<span style="display: flex; gap: 14px"><sc-if value="{{!hayPareja}}"><button type="button" onclick="{{onPareja}}" style="font: inherit; font-size: 13.5px; font-weight: 500; color: #4A418A; background: none; border: 0; padding: 0; cursor: pointer">+ Pareja</button></sc-if><button type="button" onclick="{{onHijo}}" style="font: inherit; font-size: 13.5px; font-weight: 500; color: #4A418A; background: none; border: 0; padding: 0; cursor: pointer">+ Hijo/a</button></span></span>
@@ -239,19 +249,9 @@ details[open] summary::after { content: '–'; }
 <label style="display: flex; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #DCD8D0; border-radius: 12px; padding: 5px 6px 5px 12px; font-size: 14px; color: #4B4E63">Tú<input type="number" min="18" max="110" inputmode="numeric" value="{{edad}}" placeholder="{{edadPh}}" onchange="{{onEdad}}" aria-label="Tu edad" style="font: inherit; font-size: 15px; font-weight: 500; color: #1C1F3A; width: 50px; padding: 6px; border: 0; background: #F6F4F0; border-radius: 8px; text-align: center"></label>
 <sc-for list="{{personas}}" as="p"><label style="display: flex; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #DCD8D0; border-radius: 12px; padding: 5px 4px 5px 12px; font-size: 14px; color: #4B4E63">{{p.t}}<input type="number" min="0" max="110" inputmode="numeric" value="{{p.edad}}" placeholder="{{p.ph}}" onchange="{{p.onEdad}}" aria-label="{{p.aria}}" style="font: inherit; font-size: 15px; font-weight: 500; color: #1C1F3A; width: 50px; padding: 6px; border: 0; background: #F6F4F0; border-radius: 8px; text-align: center"><button type="button" onclick="{{p.onQuitar}}" aria-label="Quitar" style="font: inherit; border: 0; background: none; color: #6E7085; cursor: pointer; font-size: 16px; padding: 0 6px">×</button></label></sc-for>
 </div></div>
-<div style="display: flex; gap: 10px"><button type="button" onclick="{{a1}}" style="font: inherit; font-weight: 500; font-size: 15px; padding: 14px 18px; border-radius: 999px; border: 1px solid #DCD8D0; background: #FFFFFF; color: #4B4E63; cursor: pointer; flex: 0 0 auto">← Volver</button>
-<sc-if value="{{ok2}}"><button type="button" onclick="{{a3}}" class="nx-cta" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; cursor: pointer">Siguiente paso →</button></sc-if>
-<sc-if value="{{!ok2}}"><button type="button" disabled="" aria-disabled="true" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; opacity: 0.38; cursor: not-allowed">Siguiente paso →</button></sc-if></div>
-</sc-if>
-<sc-if value="{{paso3}}">
-<span style="font-size: 24px; font-weight: 500; color: #1C1F3A; letter-spacing: -0.01em">¿Dónde te enviamos tu comparación?</span>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">Tu nombre<input type="text" autocomplete="given-name" value="{{nombre}}" onchange="{{onNombre}}" placeholder="Ej: Ignacia Fernández" style="font: inherit; font-size: 16px; font-weight: 500; color: #1C1F3A; padding: 12px; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF; font-weight: 400"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">Tu WhatsApp<span style="display: flex; align-items: center; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF; padding-left: 12px"><span style="font-size: 16px; font-weight: 500; white-space: nowrap">+56 9</span><input type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-local" value="{{fono}}" onchange="{{onFono}}" placeholder="1234 5678" aria-label="Número de WhatsApp, 8 dígitos después de +56 9" style="flex: 1 1 auto; min-width: 0; font: inherit; font-size: 16px; padding: 12px 10px; border: 0; outline: none; background: transparent; color: #1C1F3A"></span></label>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #4B4E63; cursor: pointer"><input type="checkbox" onchange="{{onAcepta}}" style="width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; accent-color: #4A418A"><span>Acepto que Nexo y una asesora registrada me contacten por WhatsApp sobre mi cotización, según la <a href="#privacidad" onclick="{{onPrivacidad}}" style="color: #4A418A; text-decoration: underline; text-underline-offset: 2px">política de privacidad</a>.</span></label>
 <div style="display: flex; gap: 10px"><button type="button" onclick="{{a2}}" style="font: inherit; font-weight: 500; font-size: 15px; padding: 14px 18px; border-radius: 999px; border: 1px solid #DCD8D0; background: #FFFFFF; color: #4B4E63; cursor: pointer; flex: 0 0 auto">← Volver</button>
-<sc-if value="{{ok3}}"><button type="button" onclick="{{onEnviar}}" class="nx-cta" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; cursor: pointer; box-shadow: 0 10px 24px rgba(43,36,89,0.28)">Enviar mi caso →</button></sc-if>
-<sc-if value="{{!ok3}}"><button type="button" disabled="" aria-disabled="true" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; opacity: 0.38; cursor: not-allowed">Enviar mi caso →</button></sc-if></div>
-<span style="font-size: 13px; color: #6E7085">{{ayuda3}}</span>
+<sc-if value="{{ok2}}"><button type="button" onclick="{{onEnviar}}" class="nx-cta" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; cursor: pointer">Enviar mi caso →</button></sc-if>
+<sc-if value="{{!ok2}}"><button type="button" disabled="" aria-disabled="true" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; opacity: 0.38; cursor: not-allowed">Enviar mi caso →</button></sc-if></div>
 </sc-if>
 <sc-if value="{{paso4}}">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 18px 0"><span style="width: 64px; height: 64px; border-radius: 50%; background: #E3F5EC; color: #12924A; display: flex; align-items: center; justify-content: center; font-size: 30px">✓</span>
@@ -296,7 +296,7 @@ details[open] summary::after { content: '–'; }
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: #4A418A">QUIÉN TE ASESORA</span>
 <h2 style="margin: 0; font-weight: 500; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; color: #1C1F3A">[COMPLETAR: nombre de la asesora]</h2>
-<p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #4B4E63">Agente de ventas autorizada por la Superintendencia de Salud · N° de registro: [COMPLETAR]</p>
+<p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #4B4E63">Asesora autorizada por la Superintendencia de Salud · N° de registro: [COMPLETAR]</p>
 </div>
 </div>
 </div>
@@ -422,19 +422,24 @@ const num = e => Math.max(0, Number(String(e.target.value).replace(/\D/g, '')) |
 const edadIn = e => { const v = String(e.target.value).replace(/\D/g, ''); return v === '' ? null : Math.min(110, Number(v)); };
 
 
-// Versión simple: formulario de 3 pasos. El lead va a la Google Sheet (LEAD_WEBHOOK) y Andrea le escribe a la persona por WhatsApp.
+// Versión simple: formulario de 3 pasos. Paso 1 = contacto (obligatorio). Desde ahí cada cambio se guarda en la misma fila
+// de la Google Sheet (LEAD_WEBHOOK), aunque la persona no termine. Andrea le escribe por WhatsApp.
 // Número de WhatsApp de Nexo, solo dígitos con 56.
 const WSP_NEXO = '56984059026';
-// [COMPLETAR] URL de la aplicación web de Google Apps Script (termina en /exec). Guarda el lead en la Google Sheet y avisa a Andrea al correo.
-const LEAD_WEBHOOK = '';
+// URL de la aplicación web de Google Apps Script (hoja "Leads Nexo Salud" de admin.nexosalud@gmail.com). Guarda el lead y avisa a Andrea.
+const LEAD_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxbhasm_ycQemXvfX6gTJtTM3wO0xF9HW4YBy_JCffrO9KaUCAKSGE_mGLMRKLRR8eBRg/exec';
 const GRAD = 'linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%)';
 const PREVISIONES = ['Fonasa', 'Banmédica', 'Colmena', 'Consalud', 'Cruz Blanca', 'Esencial', 'Nueva Masvida', 'Vida Tres', 'No tengo / no sé'];
 const RANGOS = ['Hasta $700.000', '$700.000 a $1.000.000', '$1.000.000 a $1.500.000', '$1.500.000 a $2.500.000', 'Más de $2.500.000'];
 const PREFS = [['precio', 'Pagar menos'], ['cobertura', 'Mejor cobertura'], ['equilibrio', 'Equilibrio']];
 // Guarda el lead: 1) webhook si está configurado, 2) base de datos de la página publicada, 3) copia local. Nunca bloquea.
-async function guardarLead(lead) {
+async function guardarLead(lead, salida) {
   // Google Apps Script no responde CORS: se envía como texto plano en modo no-cors (la respuesta no se lee).
-  if (LEAD_WEBHOOK) { try { await fetch(LEAD_WEBHOOK, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) }); } catch (err) {} }
+  if (LEAD_WEBHOOK) {
+    // Al cerrar o cambiar de pestaña, sendBeacon asegura que el último envío salga aunque la página se cierre.
+    if (salida && navigator.sendBeacon) { try { navigator.sendBeacon(LEAD_WEBHOOK, new Blob([JSON.stringify(lead)], { type: 'text/plain;charset=utf-8' })); } catch (err) {} }
+    else { try { await fetch(LEAD_WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) }); } catch (err) {} }
+  }
   try {
     const c = typeof window !== 'undefined' ? window.claude : null;
     const db = c && typeof c.use === 'function' ? await c.use('db') : null;
@@ -442,11 +447,48 @@ async function guardarLead(lead) {
     const uid = user ? await user.id() : null;
     if (db && uid) { await db.collection('leads/' + uid + '/items').doc(lead.id).set(lead); await db.collection('leads').doc(uid).set({ ultimo: lead.fecha, nombre: lead.nombre }); }
   } catch (err) {}
-  try { const k = 'nx_leads'; const prev = JSON.parse(localStorage.getItem(k) || '[]'); prev.push(lead); localStorage.setItem(k, JSON.stringify(prev)); } catch (err) {}
+  try { const k = 'nx_leads'; const prev = JSON.parse(localStorage.getItem(k) || '[]').filter(l => l.id !== lead.id); prev.push(lead); localStorage.setItem(k, JSON.stringify(prev)); } catch (err) {}
 }
 
 class Component extends DCLogic {
-  state = { paso: 1, prevision: '', rango: '', pref: 'equilibrio', grupo: '', edad: null, personas: [], nombre: '', fono: '', acepta: false };
+  state = { paso: 1, prevision: '', rango: '', pref: 'equilibrio', grupo: '', edad: null, personas: [], nombre: '', fono: '', acepta: false, leadId: null };
+
+  // Arma el caso con lo que la persona lleva escrito. completo = true solo al apretar "Enviar mi caso".
+  construirLead(completo) {
+    const s = this.state;
+    const llenas = s.personas.filter(p => p.edad !== null);
+    let titular = s.edad, cargas = llenas;
+    if (titular === null && llenas.length) { titular = Math.max(18, llenas[0].edad); cargas = llenas.slice(1); }
+    return {
+      id: s.leadId, landing: 'simple', paso: Math.min(3, s.paso), pasos: 3, completo: !!completo,
+      nombre: s.nombre.trim(), whatsapp: '+569' + s.fono,
+      prevision: s.prevision, rango_sueldo: s.rango, preferencia: s.paso >= 2 ? s.pref : '', grupo: s.grupo,
+      edades: titular === null ? [] : [{ rel: 'titular', edad: titular }, ...cargas.map(p => ({ rel: p.rel, edad: p.edad }))],
+      fecha: new Date().toISOString(), utm_source: UTM.utm_source || '', utm_campaign: UTM.utm_campaign || '', utm: UTM, consentimiento: true
+    };
+  }
+
+  // Envía el caso a la hoja (misma fila, por ID). No reenvía si nada cambió. salida = true al cerrar la página.
+  guardar(completo, salida) {
+    if (!this.state.leadId) return;
+    const lead = this.construirLead(completo);
+    const firma = JSON.stringify({ ...lead, fecha: '' });
+    if (firma === this._firma) return;
+    this._firma = firma;
+    guardarLead(lead, salida);
+  }
+
+  // Después de dejar el contacto, cada cambio se guarda solo (1,5 s después de la última tecla o clic).
+  autoguardar() {
+    if (!this.state.leadId || this.state.paso >= 4) return;
+    clearTimeout(this._timer);
+    this._timer = setTimeout(() => this.guardar(false), 1500);
+    if (!this._salida) {
+      this._salida = () => { if (this.state.leadId && this.state.paso < 4) this.guardar(false, true); };
+      window.addEventListener('pagehide', this._salida);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') this._salida(); });
+    }
+  }
 
   setPersona(i, cambios) {
     this.setState({ personas: this.state.personas.map((p, j) => (j === i ? { ...p, ...cambios } : p)) });
@@ -459,6 +501,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
+    this.autoguardar();
     const s = this.state;
     const llenas = s.personas.filter(p => p.edad !== null);
     let titular = s.edad, cargas = llenas;
@@ -473,7 +516,7 @@ class Component extends DCLogic {
     const msg = 'Hola, soy ' + s.nombre.trim() + '. Quiero comparar planes de Isapre. Hoy estoy en: ' + s.prevision + '. Sueldo líquido: ' + s.rango + '. Busco: ' + prefTxt.toLowerCase() + '. Somos: ' + quienes + '. Ref: ' + ((UTM.utm_campaign || 'web').slice(0, 30));
     return {
       paso: s.paso, pasoNum: Math.min(3, s.paso), paso1: s.paso === 1, paso2: s.paso === 2, paso3: s.paso === 3, paso4: s.paso === 4,
-      pasoTit: ['TU SITUACIÓN', 'TU GRUPO', 'TU CONTACTO', 'LISTO'][s.paso - 1],
+      pasoTit: ['TU CONTACTO', 'TU SITUACIÓN', 'TU GRUPO', 'LISTO'][s.paso - 1],
       progreso: Math.min(100, s.paso * 33.34) + '%',
       previsiones: PREVISIONES, prevision: s.prevision,
       onPrevision: e => { if (!iniciado) { iniciado = true; track('cotizador_inicio'); } this.setState({ prevision: e.target.value }); },
@@ -501,26 +544,28 @@ class Component extends DCLogic {
       onFono: e => this.setState({ fono: String(e.target.value).replace(/\D/g, '').slice(0, 8) }),
       onPrivacidad: () => { try { const d = document.getElementById('privacidad'); if (d) d.open = true; } catch (err) {} },
       onAcepta: e => this.setState({ acepta: !!e.target.checked }),
-      ayuda3: s.nombre.trim().length < 2 ? 'Escribe tu nombre.' : !/^\d{8}$/.test(s.fono) ? 'Escribe los 8 dígitos de tu WhatsApp.' : !s.acepta ? 'Marca la casilla para continuar.' : 'Andrea, tu asesora, te escribirá por WhatsApp.',
+      ayuda3: s.nombre.trim().length < 2 ? 'Escribe tu nombre.' : !/^\d{8}$/.test(s.fono) ? 'Escribe los 8 dígitos de tu WhatsApp.' : !s.acepta ? 'Marca la casilla para continuar.' : 'Con esto ya podemos ayudarte. Siguen 2 preguntas rápidas.',
       wsp: 'https://wa.me/' + WSP_NEXO + '?text=' + encodeURIComponent(msg),
       hayWsp: !!WSP_NEXO,
       fonoFmt: '+56 9 ' + s.fono.slice(0, 4) + ' ' + s.fono.slice(4),
       onWspDirecto: () => track('click_whatsapp_directo', { utm_campaign: UTM.utm_campaign || '' }),
+      onContacto: () => {
+        const leadId = s.leadId || Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        track('lead_contacto', { utm_source: UTM.utm_source || '', utm_campaign: UTM.utm_campaign || '' });
+        this.setState({ leadId }, () => { this.guardar(false); this.ir(2); });
+      },
+      onSituacion: () => { this.guardar(false); this.ir(3); },
       onEnviar: () => {
-        const lead = {
-          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-          nombre: s.nombre.trim(), whatsapp: '+569' + s.fono,
-          prevision: s.prevision, rango_sueldo: s.rango, preferencia: s.pref, grupo: s.grupo,
-          edades: [{ rel: 'titular', edad: titular }, ...cargas.map(p => ({ rel: p.rel, edad: p.edad }))],
-          fecha: new Date().toISOString(), utm_source: UTM.utm_source || '', utm_campaign: UTM.utm_campaign || '', utm: UTM, consentimiento: true
-        };
+        clearTimeout(this._timer);
+        const lead = this.construirLead(true);
         track('lead_whatsapp', { prevision: lead.prevision, personas: lead.edades.length, utm_source: lead.utm_source, utm_campaign: lead.utm_campaign });
-        guardarLead(lead);
+        this._firma = '';
+        this.guardar(true);
         this.setState({ paso: 4 });
         try { document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
       },
       saludo: s.nombre.trim() ? '¡Listo, ' + s.nombre.trim().split(' ')[0] + '!' : '¡Listo!',
-      onOtra: () => this.setState({ paso: 1, nombre: '', fono: '', acepta: false }),
+      onOtra: () => { this._firma = ''; this.setState({ paso: 1, nombre: '', fono: '', acepta: false, leadId: null }); },
       a1: () => this.ir(1), a2: () => this.ir(2), a3: () => this.ir(3),
       onInicio: () => {},
       onAprende: () => track('click_whatsapp_dudas')

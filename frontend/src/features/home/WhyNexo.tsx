@@ -4,7 +4,7 @@ import styles from "./sections.module.css";
 
 export function WhyNexo() {
   return (
-    <section aria-label="Por qué Nexo" className={styles.section}>
+    <section id="por-que" aria-label="Por qué Nexo" className={styles.section}>
       <div className={styles.whyInner}>
         <div className={styles.whyPhoto}>
           <div

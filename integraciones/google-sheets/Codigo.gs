@@ -1,53 +1,191 @@
-// Nexo Salud: recibe cada lead de la landing, lo guarda en la hoja "Leads" y avisa a Andrea por correo.
+// Nexo Salud: recibe cada lead de las landings, lo guarda en la hoja "Leads" y avisa a Andrea por correo.
 // Se pega en la Google Sheet: Extensiones > Apps Script. Ver la guía en este mismo folder (README.md).
+//
+// Las landings mandan el caso varias veces mientras la persona avanza (siempre con el mismo ID):
+// la primera vez se crea la fila y las siguientes se completa esa misma fila. Así queda guardado
+// el contacto aunque la persona no termine. El correo a Andrea sale una sola vez, cuando termina.
 
 const CORREO_AVISOS = 'admin.nexosalud@gmail.com';
 const NOMBRE_HOJA = 'Leads';
-const COLUMNAS = ['Fecha', 'Nombre', 'WhatsApp', 'Previsión', 'Sueldo líquido', 'Busca', 'Grupo', 'Edades', 'Fuente', 'Campaña', 'Estado', 'Notas'];
+const COLUMNAS = [
+  'Fecha', 'Nombre', 'WhatsApp', 'Previsión', 'Sueldo líquido', 'Busca', 'Grupo', 'Edades', 'Planes vistos',
+  'Landing', 'Fuente', 'Medio', 'Campaña', 'Contenido', 'Término', 'Consentimiento', 'ID', 'Estado', 'Notas',
+  'Última actualización'
+];
+// Columnas que, una vez escritas, no se pisan con los envíos siguientes.
+const NO_PISAR = ['Fecha', 'Notas'];
+
+const BUSCA = { precio: 'Pagar menos', cobertura: 'Mejor cobertura', equilibrio: 'Equilibrio' };
+const GRUPOS = { yo: 'Solo yo', pareja: 'En pareja', hijos: 'Con mis hijos', mayores: 'Mayores de 60' };
+const PARENTESCO = { titular: 'titular', conyuge: 'pareja', pareja: 'pareja sin AUC', hijo: 'hijo/a', medica: 'carga médica', padre: 'padre/madre', otro: 'otro familiar' };
 
 function doPost(e) {
+  const lock = LockService.getScriptLock();
   try {
     const lead = JSON.parse(e.postData.contents);
+    const utm = Object.assign({}, lead.utm || {}, {
+      utm_source: lead.utm_source || (lead.utm || {}).utm_source || '',
+      utm_campaign: lead.utm_campaign || (lead.utm || {}).utm_campaign || ''
+    });
     const fono = String(lead.whatsapp || '').replace(/\D/g, '');
-    if (!lead.nombre || fono.length < 11) return ContentService.createTextOutput('ignorado');
+    const tieneContacto = !!lead.nombre && fono.length >= 11;
+    // Los envíos sin el campo "completo" (versiones anteriores, clic a WhatsApp) cuentan como terminados.
+    const completo = lead.completo !== false;
 
-    const libro = SpreadsheetApp.getActiveSpreadsheet();
-    const hoja = libro.getSheetByName(NOMBRE_HOJA) || libro.insertSheet(NOMBRE_HOJA);
-    if (hoja.getLastRow() === 0) {
-      hoja.appendRow(COLUMNAS);
-      hoja.setFrozenRows(1);
+    const edades = (lead.edades || [])
+      .filter(p => p && p.edad !== null && p.edad !== undefined)
+      .map(p => (PARENTESCO[p.rel] || p.rel) + ' ' + p.edad)
+      .join(', ');
+    const sueldo = lead.rango_sueldo || (lead.sueldo_liquido ? '$' + Number(lead.sueldo_liquido).toLocaleString('es-CL') : '');
+    const planes = (lead.planes || [])
+      .map(p => [p.isapre, p.plan, p.valor_uf ? p.valor_uf + ' UF' : ''].filter(Boolean).join(' '))
+      .join(' | ');
+
+    let estado;
+    if (!tieneContacto) estado = 'Clic WhatsApp';
+    else if (completo) estado = 'Nuevo';
+    else estado = 'Incompleto (paso ' + (lead.paso || 1) + ' de ' + (lead.pasos || 3) + ')';
+
+    const datos = {
+      'Fecha': new Date(),
+      'Nombre': lead.nombre || '',
+      'WhatsApp': fono ? '+' + fono : '',
+      'Previsión': lead.prevision || '',
+      'Sueldo líquido': sueldo,
+      'Busca': BUSCA[lead.preferencia] || lead.preferencia || '',
+      'Grupo': GRUPOS[lead.grupo] || lead.protege || lead.grupo || '',
+      'Edades': edades,
+      'Planes vistos': planes,
+      'Landing': lead.landing || '',
+      'Fuente': utm.utm_source || '',
+      'Medio': utm.utm_medium || '',
+      'Campaña': utm.utm_campaign || '',
+      'Contenido': utm.utm_content || '',
+      'Término': utm.utm_term || '',
+      'Consentimiento': lead.consentimiento ? 'Sí' : '',
+      'ID': lead.id || '',
+      'Estado': estado,
+      'Notas': '',
+      'Última actualización': new Date()
+    };
+
+    // El candado evita que dos envíos seguidos del mismo caso creen dos filas.
+    lock.waitLock(20000);
+    const antes = guardarFila(datos);
+    lock.releaseLock();
+
+    // Correo solo la primera vez que el caso queda terminado.
+    const yaAvisado = antes && antes.estado && antes.estado.indexOf('Incompleto') !== 0;
+    if (tieneContacto && completo && !yaAvisado) {
+      try { avisarPorCorreo(lead, datos, fono); } catch (err) { console.error('Correo', err); }
     }
-
-    const edades = (lead.edades || []).map(p => (p.rel === 'titular' ? 'titular' : p.rel) + ' ' + p.edad).join(', ');
-    hoja.appendRow([
-      new Date(), lead.nombre, '+' + fono, lead.prevision || '', lead.rango_sueldo || '', lead.preferencia || '',
-      lead.grupo || '', edades, lead.utm_source || 'web', lead.utm_campaign || '', 'Nuevo', ''
-    ]);
-
-    const primerNombre = String(lead.nombre).trim().split(' ')[0];
-    const saludo = 'Hola ' + primerNombre + ', soy Andrea de Nexo Salud. Recibí tu caso de la web y en breve te envío tus mejores opciones de Isapre.';
-    const linkWsp = 'https://wa.me/' + fono + '?text=' + encodeURIComponent(saludo);
-
-    const html =
-      '<p><b>Nuevo caso desde la web</b></p>' +
-      '<p>Nombre: ' + lead.nombre + '<br>WhatsApp: +' + fono +
-      '<br>Hoy está en: ' + (lead.prevision || '-') + '<br>Sueldo líquido: ' + (lead.rango_sueldo || '-') +
-      '<br>Busca: ' + (lead.preferencia || '-') + '<br>Grupo: ' + (lead.grupo || '-') + ' (' + edades + ')' +
-      '<br>Vino de: ' + (lead.utm_source || 'web') + ' ' + (lead.utm_campaign || '') + '</p>' +
-      '<p><a href="' + linkWsp + '">Escribirle por WhatsApp ahora</a></p>' +
-      '<p>Recuerda cambiar el Estado en la hoja: Nuevo, Respondió, Llamada, Cambio o Perdido.</p>';
-
-    MailApp.sendEmail({ to: CORREO_AVISOS, subject: 'Nuevo lead: ' + lead.nombre + ' (' + (lead.prevision || 'sin previsión') + ')', htmlBody: html });
     return ContentService.createTextOutput('ok');
   } catch (err) {
+    console.error(err);
     return ContentService.createTextOutput('error');
+  } finally {
+    try { lock.releaseLock(); } catch (err) {}
   }
 }
 
-// Prueba manual: en Apps Script elige "probar" y aprieta Ejecutar. Debe aparecer una fila y llegar un correo.
+// Crea la fila o, si ya existe una con el mismo ID, la completa. Devuelve el estado que tenía antes (o null si es nueva).
+function guardarFila(datos) {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  const hoja = libro.getSheetByName(NOMBRE_HOJA) || libro.insertSheet(NOMBRE_HOJA);
+  if (hoja.getLastRow() === 0) {
+    hoja.appendRow(COLUMNAS);
+    hoja.setFrozenRows(1);
+  }
+  const titulos = hoja.getRange(1, 1, 1, hoja.getLastColumn()).getValues()[0].map(String);
+  COLUMNAS.forEach(c => {
+    if (titulos.indexOf(c) === -1) {
+      titulos.push(c);
+      hoja.getRange(1, titulos.length).setValue(c);
+    }
+  });
+  // El apóstrofo inicial hace que Sheets guarde el WhatsApp como texto (si no, lo convierte en número y pierde el +).
+  const valor = t => (t === 'WhatsApp' && datos[t] ? "'" + datos[t] : (t in datos ? datos[t] : ''));
+
+  const fila = buscarFilaPorId(hoja, titulos, datos['ID']);
+  if (!fila) {
+    // Valores por defecto solo al crear la fila, para que un envío posterior incompleto no los pise.
+    if (!datos['Nombre']) datos['Nombre'] = '(sin datos: solo abrió WhatsApp)';
+    if (!datos['Fuente']) datos['Fuente'] = 'web';
+    if (!datos['Consentimiento']) datos['Consentimiento'] = 'No';
+    hoja.appendRow(titulos.map(valor));
+    return null;
+  }
+
+  const rango = hoja.getRange(fila, 1, 1, titulos.length);
+  const actuales = rango.getValues()[0];
+  const estadoAntes = String(actuales[titulos.indexOf('Estado')] || '');
+  // Si Andrea ya cambió el Estado a mano (Respondió, Llamada...), no se toca.
+  const estadoEditable = estadoAntes === '' || estadoAntes.indexOf('Incompleto') === 0;
+  const nuevos = titulos.map((t, i) => {
+    if (NO_PISAR.indexOf(t) !== -1 && actuales[i] !== '') return actuales[i];
+    if (t === 'Estado' && !estadoEditable) return actuales[i];
+    const v = valor(t);
+    if (v !== '' && v !== null && v !== undefined) return v;
+    // Al reescribir el WhatsApp que ya estaba, se le vuelve a poner el apóstrofo para que no pierda el +.
+    if (t === 'WhatsApp' && String(actuales[i]).charAt(0) === '+') return "'" + actuales[i];
+    return actuales[i];
+  });
+  rango.setValues([nuevos]);
+  return { estado: estadoAntes };
+}
+
+function buscarFilaPorId(hoja, titulos, id) {
+  const col = titulos.indexOf('ID') + 1;
+  const ultima = hoja.getLastRow();
+  if (!id || col === 0 || ultima < 2) return 0;
+  const celda = hoja.getRange(2, col, ultima - 1, 1).createTextFinder(String(id)).matchEntireCell(true).findNext();
+  return celda ? celda.getRow() : 0;
+}
+
+// Enlace para que Andrea le escriba a la persona con el saludo ya escrito.
+function enlaceParaEscribirle(lead, fono) {
+  const primerNombre = String(lead.nombre).trim().split(' ')[0];
+  const saludo = 'Hola ' + primerNombre + ', soy Andrea de Nexo Salud. Recibí tu caso de la web y en breve te envío tus mejores opciones de Isapre.';
+  return 'https://wa.me/' + fono + '?text=' + encodeURIComponent(saludo);
+}
+
+function avisarPorCorreo(lead, datos, fono) {
+  const linkWsp = enlaceParaEscribirle(lead, fono);
+  const fila = (k, v) => v ? k + ': ' + esc(v) + '<br>' : '';
+
+  const html =
+    '<p><b>Nuevo caso desde la web</b></p>' +
+    '<p>' +
+    fila('Nombre', datos['Nombre']) + fila('WhatsApp', datos['WhatsApp']) +
+    fila('Hoy está en', datos['Previsión']) + fila('Sueldo líquido', datos['Sueldo líquido']) +
+    fila('Busca', datos['Busca']) + fila('Grupo', datos['Grupo']) + fila('Edades', datos['Edades']) +
+    fila('Planes vistos', datos['Planes vistos']) + fila('Landing', datos['Landing']) +
+    fila('Vino de', [datos['Fuente'], datos['Medio'], datos['Campaña']].filter(Boolean).join(' · ')) +
+    '</p>' +
+    '<p><a href="' + linkWsp + '">Escribirle por WhatsApp ahora</a></p>' +
+    '<p>Recuerda cambiar el Estado en la hoja: Nuevo, Respondió, Llamada, Cambio o Perdido.</p>';
+
+  MailApp.sendEmail({
+    to: CORREO_AVISOS,
+    subject: 'Nuevo lead: ' + lead.nombre + ' (' + (lead.prevision || datos['Grupo'] || 'web') + ')',
+    htmlBody: html
+  });
+}
+
+function esc(v) {
+  return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Prueba manual: en Apps Script elige "probar" y aprieta Ejecutar. Simula una persona que deja su contacto,
+// avanza un paso y termina: debe quedar UNA sola fila en estado "Nuevo" y llegar UN correo.
 function probar() {
-  doPost({ postData: { contents: JSON.stringify({
-    nombre: 'Prueba Nexo', whatsapp: '+56912345678', prevision: 'Fonasa', rango_sueldo: '$1.000.000 a $1.500.000',
-    preferencia: 'equilibrio', grupo: 'yo', edades: [{ rel: 'titular', edad: 32 }], utm_source: 'prueba', utm_campaign: ''
-  }) } });
+  const base = {
+    id: 'prueba-' + Date.now(), landing: 'simple', nombre: 'Prueba Nexo', whatsapp: '+56912345678',
+    consentimiento: true, pasos: 3, utm_source: 'prueba', utm_campaign: 'test', utm: { utm_medium: 'manual' }
+  };
+  const enviar = extra => doPost({ postData: { contents: JSON.stringify(Object.assign({}, base, extra)) } });
+  enviar({ paso: 1, completo: false });
+  enviar({ paso: 2, completo: false, prevision: 'Fonasa', rango_sueldo: '$1.000.000 a $1.500.000', preferencia: 'equilibrio' });
+  enviar({ paso: 3, completo: true, prevision: 'Fonasa', rango_sueldo: '$1.000.000 a $1.500.000', preferencia: 'equilibrio',
+    grupo: 'pareja', edades: [{ rel: 'titular', edad: 32 }, { rel: 'conyuge', edad: 30 }] });
 }

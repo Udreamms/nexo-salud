@@ -22,14 +22,14 @@ export function Footer() {
           </div>
           <div className={styles.col}>
             <strong>Nexo</strong>
-            <Link href="/">Quiénes somos</Link>
-            <Link href="/">Privacidad</Link>
+            <Link href="/#por-que">Quiénes somos</Link>
+            <Link href="/privacidad">Privacidad</Link>
           </div>
         </div>
         <p className={styles.legal}>
           Nexo entrega información general y comparaciones referenciales. La asesoría, la
-          cotización oficial y la firma del contrato las realiza un agente de ventas registrado
-          en la Superintendencia de Salud. Tus datos se comparten solo con tu autorización.
+          cotización oficial y la firma del contrato las realiza una asesora autorizada por la
+          Superintendencia de Salud. Tus datos se comparten solo con tu autorización.
         </p>
       </div>
     </footer>

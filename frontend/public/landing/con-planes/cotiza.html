@@ -200,6 +200,22 @@ input:focus, select:focus { outline: 2px solid #7D72BC; outline-offset: 1px; }
 
 <div style="max-width: 1400px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 22px">
 
+<sc-if value="{{paso0}}">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 760px">
+<span style="font-size: 14px; font-weight: 500; color: #4A418A; letter-spacing: .06em">ANTES DE EMPEZAR</span>
+<h1 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 34px; letter-spacing: -0.02em">¿A qué WhatsApp te enviamos tus planes?</h1>
+<span style="font-size: 16px; color: #6E7085">Así tu asesora puede ayudarte aunque se corte la conexión o quieras seguir después. Sin llamadas insistentes.</span>
+</div>
+<section aria-label="Tu contacto" style="max-width: 560px; background: #FFFFFF; border-radius: 24px; padding: 24px; box-shadow: 0 14px 40px rgba(28,31,58,0.08); display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #4B4E63">Tu nombre<input type="text" autocomplete="given-name" value="{{lNombre}}" onchange="{{onLNombre}}" placeholder="Ej: Ignacia Fernández" style="font: inherit; font-size: 18px; padding: 14px 16px; border: 1.5px solid #DCD8D0; border-radius: 14px; outline: none; color: #1C1F3A; background: #FFFFFF; min-width: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #4B4E63">Tu WhatsApp<span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 18px; font-weight: 500; color: #3A3272; padding: 14px 12px; background: #EFEDF6; border-radius: 14px">+56 9</span><input type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-local" value="{{lFono}}" onchange="{{onLFono}}" placeholder="1234 5678" aria-label="Número de WhatsApp, 8 dígitos después de +56 9" style="flex: 1 1 auto; font: inherit; font-size: 18px; padding: 14px 16px; border: 1.5px solid #DCD8D0; border-radius: 14px; outline: none; color: #1C1F3A; background: #FFFFFF; min-width: 0"></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: #4B4E63; line-height: 1.45"><input type="checkbox" checked="{{lAcepta}}" onchange="{{onLAcepta}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #4A418A; flex: 0 0 auto"><span>Acepto que Nexo y una asesora registrada me contacten por WhatsApp sobre mi cotización, según la <a href="/privacidad" target="_blank" rel="noopener" style="color: #4A418A">política de privacidad</a>.</span></label>
+<sc-if value="{{leadOk}}"><button type="button" onclick="{{onContacto}}" class="nx-pulse" style="font: inherit; font-weight: 500; font-size: 17px; padding: 15px 30px; border: 0; border-radius: 999px; color: #FFFFFF; cursor: pointer; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); box-shadow: 0 10px 26px rgba(43,36,89,0.40)">{{contactoBtn}}</button></sc-if>
+<sc-if value="{{!leadOk}}"><button type="button" disabled="" aria-disabled="true" style="font: inherit; font-weight: 500; font-size: 17px; padding: 15px 30px; border: 0; border-radius: 999px; color: #FFFFFF; background: #C9C3E6; cursor: not-allowed">{{contactoBtn}}</button></sc-if>
+<span style="font-size: 13px; color: #6E7085">{{leadAyuda}}</span>
+</section>
+</sc-if>
+
 <sc-if value="{{paso1}}">
 <div style="display: flex; flex-direction: column; gap: 6px; max-width: 760px">
 <span style="font-size: 14px; font-weight: 500; color: #4A418A; letter-spacing: .06em">PASO 1 DE 3</span>
@@ -402,7 +418,7 @@ input:focus, select:focus { outline: 2px solid #7D72BC; outline-offset: 1px; }
 <div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 14px; color: #6E7085">¿Qué día?</strong><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{dias}}" as="d"><button type="button" onclick="{{d.on}}" style="font: inherit; font-size: 14px; font-weight: 500; padding: 11px 16px; border-radius: 14px; cursor: pointer; {{d.estilo}}">{{d.t}}</button></sc-for></div></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 14px; color: #6E7085">¿A qué hora?</strong><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{horas}}" as="h"><button type="button" onclick="{{h.on}}" style="font: inherit; font-size: 14px; font-weight: 500; padding: 11px 16px; border-radius: 14px; cursor: pointer; {{h.estilo}}">{{h.t}}</button></sc-for></div></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 14px; color: #6E7085">¿Cómo prefieres conversar?</strong><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{canales}}" as="c"><button type="button" onclick="{{c.on}}" style="font: inherit; font-size: 14px; font-weight: 500; padding: 11px 16px; border-radius: 14px; cursor: pointer; {{c.estilo}}">{{c.t}}</button></sc-for></div></div>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #4B4E63"><input type="checkbox" checked="" style="width: 18px; height: 18px; margin: 0; flex: 0 0 auto; accent-color: #4A418A">Acepto que Nexo comparta mis datos y los planes que elegí con un agente registrado en la Superintendencia de Salud, solo para asesorarme. Puedo pedir que borren mis datos cuando quiera. <a href="#">Política de privacidad</a></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #4B4E63"><input type="checkbox" checked="" style="width: 18px; height: 18px; margin: 0; flex: 0 0 auto; accent-color: #4A418A">Acepto que Nexo comparta mis datos y los planes que elegí con un agente registrado en la Superintendencia de Salud, solo para asesorarme. Puedo pedir que borren mis datos cuando quiera. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a></label>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
 <button type="button" onclick="{{a3}}" style="font: inherit; font-weight: 500; font-size: 15px; padding: 14px 22px; border-radius: 999px; border: 1.5px solid #DCD8D0; background: #FFFFFF; color: #4B4E63; cursor: pointer">← Volver a los planes</button>
 <button type="button" onclick="{{a5}}" class="nx-wsp" style="font: inherit; font-weight: 500; font-size: 17px; padding: 15px 30px; border: 0; border-radius: 999px; color: #FFFFFF; cursor: pointer; background: linear-gradient(135deg, #25C266 0%, #12924A 100%); box-shadow: 0 10px 24px rgba(18,146,74,0.30)">Enviarme mi comparación →</button>
@@ -476,10 +492,10 @@ const DIAS = (() => { const r = []; const d = new Date(HOY); while (r.length < 5
 const HORAS = ['10:00', '11:30', '13:00', '16:00', '18:30'];
 const PASOS = ['Tus datos', 'Tus planes', 'Habla con tu asesora'];
 const GRUPO_TXT = { yo: 'Solo yo', pareja: 'En pareja', hijos: 'Con mis hijos', mayores: 'Mayores de 60' };
-// [COMPLETAR] Número de WhatsApp de Nexo, solo dígitos con 56 (ej. formato 569XXXXXXXX). Vacío: el botón abre WhatsApp para elegir el chat.
-const WSP_NEXO = '';
-// [COMPLETAR] En producción: URL que recibe el lead (Make, Zapier, Google Apps Script o backend propio) y avisa a la asesora.
-const LEAD_WEBHOOK = '';
+// Número de WhatsApp de Nexo, solo dígitos con 56. Vacío: el botón abre WhatsApp para elegir el chat.
+const WSP_NEXO = '56984059026';
+// URL de la aplicación web de Google Apps Script, la misma que en la landing simple.
+const LEAD_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxbhasm_ycQemXvfX6gTJtTM3wO0xF9HW4YBy_JCffrO9KaUCAKSGE_mGLMRKLRR8eBRg/exec';
 
 // Medición: GA4 (gtag/dataLayer) y píxel de Meta (fbq) si están instalados. Si no, no hace nada.
 function track(evento, params) {
@@ -504,10 +520,13 @@ function leerUtm(q) {
 }
 // Guarda el lead: 1) webhook de producción si está configurado, 2) base de datos de la página publicada (leads/<visitante>/items),
 // 3) copia local en el navegador como respaldo. Nunca bloquea la pantalla de "Listo".
-async function guardarLead(lead) {
+async function guardarLead(lead, salida) {
   const r = { webhook: false, db: false };
   if (LEAD_WEBHOOK) {
-    try { await fetch(LEAD_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }); r.webhook = true; } catch (err) {}
+    // Google Apps Script no responde CORS: se envía como texto plano en modo no-cors (la respuesta no se lee).
+    // Al cerrar o cambiar de pestaña, sendBeacon asegura que el último envío salga aunque la página se cierre.
+    if (salida && navigator.sendBeacon) { try { r.webhook = navigator.sendBeacon(LEAD_WEBHOOK, new Blob([JSON.stringify(lead)], { type: 'text/plain;charset=utf-8' })); } catch (err) {} }
+    else { try { await fetch(LEAD_WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) }); r.webhook = true; } catch (err) {} }
   }
   try {
     const c = typeof window !== 'undefined' ? window.claude : null;
@@ -517,7 +536,7 @@ async function guardarLead(lead) {
     // Cada visitante escribe solo bajo su propia carpeta; leer todos los leads queda para el equipo (editores).
     if (db && uid) { await db.collection('leads/' + uid + '/items').doc(lead.id).set(lead); await db.collection('leads').doc(uid).set({ ultimo: lead.fecha, nombre: lead.nombre }); r.db = true; }
   } catch (err) {}
-  try { const k = 'nx_leads'; const prev = JSON.parse(localStorage.getItem(k) || '[]'); prev.push(lead); localStorage.setItem(k, JSON.stringify(prev)); } catch (err) {}
+  try { const k = 'nx_leads'; const prev = JSON.parse(localStorage.getItem(k) || '[]').filter(l => l.id !== lead.id); prev.push(lead); localStorage.setItem(k, JSON.stringify(prev)); } catch (err) {}
   return r;
 }
 
@@ -548,25 +567,63 @@ function leerPortada() {
       const [rel, e] = x.split('-');
       return { rel: rel === 'conyuge' || rel === 'hijo' ? rel : 'medica', edad: Math.min(110, Math.max(0, Number(e) || 0)), cotiza: false, liquido: 0 };
     });
-    return { edad, personas, monto: Math.max(0, Number(q.s) || 0), sueldoPuesto: Number(q.s) > 0, grupo: q.g || '', utm: leerUtm(q), tipo: 'dependiente', modo: 'liquido', paso: 3 };
+    return { edad, personas, monto: Math.max(0, Number(q.s) || 0), sueldoPuesto: Number(q.s) > 0, grupo: q.g || '', utm: leerUtm(q), tipo: 'dependiente', modo: 'liquido', paso: 0, despues: 3 };
   } catch (err) { return {}; }
 }
 
 class Component extends DCLogic {
   state = {
-    paso: 1,
+    paso: 0, despues: 1, leadId: null,
     tipo: 'dependiente', modo: 'liquido', monto: 1200000, edad: 33,
     personas: [{ rel: 'conyuge', edad: 32, cotiza: false, liquido: 900000 }, { rel: 'hijo', edad: 1, cotiza: false, liquido: 0 }],
     prioridad: 'precio', clinica: '', buscaClin: '',
     verTodos: false, abierto: '', elegidos: [],
     dia: 0, hora: 1, canal: 'whatsapp', nombre: '', fono: '',
-    grupo: '', sueldoPuesto: false, utm: {}, lNombre: '', lFono: '', lAcepta: false, enviado: false,
+    grupo: '', sueldoPuesto: false, utm: leerUtm(), lNombre: '', lFono: '', lAcepta: false, enviado: false,
     ...leerPortada()
   };
 
   setPersona(i, cambios) {
     this.setState({ personas: this.state.personas.map((p, j) => (j === i ? { ...p, ...cambios } : p)) });
   }
+  // Arma el caso con lo que la persona lleva. completo = true solo al apretar "Hablar por WhatsApp".
+  construirLead(completo) {
+    const s = this.state;
+    return {
+      id: s.leadId, landing: 'con-planes', completo: !!completo,
+      paso: s.paso >= 3 ? 2 : 1, pasos: 2,
+      nombre: s.lNombre.trim(), whatsapp: '+569' + s.lFono,
+      protege: GRUPO_TXT[s.grupo] || 'Sin indicar',
+      edades: [{ rel: 'titular', edad: s.edad }, ...s.personas.map(p => ({ rel: p.rel, edad: p.edad }))],
+      sueldo_liquido: s.sueldoPuesto && s.monto > 0 ? s.monto : null,
+      planes: s.paso >= 3 ? (this._planesSel || []) : [],
+      fecha: new Date().toISOString(), utm_source: (s.utm || {}).utm_source || '', utm_campaign: (s.utm || {}).utm_campaign || '', utm: s.utm || {},
+      consentimiento: true
+    };
+  }
+
+  // Envía el caso a la hoja (misma fila, por ID). No reenvía si nada cambió. salida = true al cerrar la página.
+  guardar(completo, salida) {
+    if (!this.state.leadId) return;
+    const lead = this.construirLead(completo);
+    const firma = JSON.stringify({ ...lead, fecha: '' });
+    if (firma === this._firma) return;
+    this._firma = firma;
+    guardarLead(lead, salida);
+  }
+
+  // Después de dejar el contacto, cada cambio se guarda solo (1,5 s después del último cambio).
+  autoguardar() {
+    if (!this.state.leadId || this.state.wspClick) return;
+    clearTimeout(this._timer);
+    this._timer = setTimeout(() => this.guardar(false), 1500);
+    if (!this._salida) {
+      this._salida = () => { if (this.state.leadId && !this.state.wspClick) this.guardar(false, true); };
+      window.addEventListener('pagehide', this._salida);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') this._salida(); });
+    }
+  }
+
   ir(n) { this.setState({ paso: n }); if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0); }
 
   imponible() {
@@ -650,6 +707,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
+    this.autoguardar();
     const s = this.state;
     const tope = TOPE_UF * UF;
     const imp = this.imponible();
@@ -670,12 +728,13 @@ class Component extends DCLogic {
     planes = planes.map((p, i) => ({ ...p, destacado: i === 0, etiqueta: etiquetas[s.prioridad], borde: i === 0 ? '2px solid #7D72BC' : '1px solid #E4E0D8', sombra: i === 0 ? '0 18px 44px rgba(43,36,89,0.20)' : '0 10px 30px rgba(28,31,58,0.07)' }));
     const visibles = s.verTodos ? planes : planes.slice(0, 3);
     const elegidos = planes.filter(p => p.elegido);
+    this._planesSel = (elegidos.length ? elegidos : planes.slice(0, 3)).map(p => ({ isapre: p.isapre, plan: p.nombre, codigo: p.codigo, valor_uf: p.totalUfN, valor_clp: p.totalClp }));
     const qb = s.buscaClin.toLowerCase();
     const n = g.titular.length + g.otros.length;
     const chip = (on) => on ? 'background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); color: #FFFFFF; border: 1.5px solid #4A418A; box-shadow: 0 8px 20px rgba(43,36,89,0.30)' : 'background: #FFFFFF; color: #4B4E63; border: 1.5px solid #DCD8D0';
     const opcion = (on) => on ? 'border: 2px solid #7D72BC; background: #F7F6FA; box-shadow: 0 12px 28px rgba(43,36,89,0.16)' : 'border: 1.5px solid #E4E0D8; background: #FFFFFF';
     return {
-      paso1: s.paso === 1, paso2: s.paso === 2, paso3: s.paso === 3, paso4: s.paso === 4, paso5: s.paso === 5, conPasos: s.paso < 5,
+      paso0: s.paso === 0, paso1: s.paso === 1, paso2: s.paso === 2, paso3: s.paso === 3, paso4: s.paso === 4, paso5: s.paso === 5, conPasos: s.paso < 5,
       // Barra de avance del recorrido completo (solo informativa, no se toca): datos (portada o paso 1-2) → planes → WhatsApp
       pasos: PASOS.map((t, i) => {
         const k = i + 1, ahora = s.wspClick ? 4 : s.paso >= 3 ? 2 : 1, hecho = ahora > k, actual = ahora === k;
@@ -744,7 +803,14 @@ class Component extends DCLogic {
       onMonto: e => this.setState({ monto: num(e), sueldoPuesto: true }),
       lNombre: s.lNombre, lFono: s.lFono, enviado: s.enviado,
       leadOk: s.lNombre.trim().length >= 2 && /^\d{8}$/.test(s.lFono) && s.lAcepta,
-      leadAyuda: s.lNombre.trim().length < 2 ? 'Escribe tu nombre.' : !/^\d{8}$/.test(s.lFono) ? 'Escribe los 8 dígitos de tu WhatsApp.' : !s.lAcepta ? 'Marca la casilla para continuar.' : 'Te la enviamos en horario hábil.',
+      leadAyuda: s.lNombre.trim().length < 2 ? 'Escribe tu nombre.' : !/^\d{8}$/.test(s.lFono) ? 'Escribe los 8 dígitos de tu WhatsApp.' : !s.lAcepta ? 'Marca la casilla para continuar.' : 'Listo. Ahora ' + (s.despues === 3 ? 'mira tus planes.' : 'cuéntanos de tu grupo.'),
+      contactoBtn: s.despues === 3 ? 'Ver mis planes →' : 'Siguiente →',
+      lAcepta: s.lAcepta,
+      onContacto: () => {
+        const leadId = s.leadId || Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        track('lead_contacto', { utm_source: (s.utm || {}).utm_source || '', utm_campaign: (s.utm || {}).utm_campaign || '' });
+        this.setState({ leadId, paso: s.despues || 1 }, () => { this.guardar(false); if (window.scrollTo) window.scrollTo(0, 0); });
+      },
       onLNombre: e => this.setState({ lNombre: e.target.value }),
       onLFono: e => this.setState({ lFono: String(e.target.value).replace(/\D/g, '').slice(0, 8) }),
       onLAcepta: e => this.setState({ lAcepta: !!e.target.checked }),
@@ -752,7 +818,7 @@ class Component extends DCLogic {
       onEnviarLead: () => {
         const tres = planes.slice(0, 3).map(p => ({ isapre: p.isapre, plan: p.nombre, codigo: p.codigo, valor_uf: p.totalUfN, valor_clp: p.totalClp }));
         const lead = {
-          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), landing: 'con-planes',
           nombre: s.lNombre.trim(), whatsapp: '+569' + s.lFono,
           protege: GRUPO_TXT[s.grupo] || 'Sin indicar',
           edades: [{ rel: 'titular', edad: s.edad }, ...s.personas.map(p => ({ rel: p.rel, edad: p.edad }))],
@@ -772,9 +838,18 @@ class Component extends DCLogic {
         return 'https://wa.me/' + WSP_NEXO + '?text=' + encodeURIComponent('Hola, acabo de comparar planes en Nexo Salud. Somos: ' + quienes + '. Me interesan: ' + sel.map(p => p.isapre + ' ' + p.nombre).join('; ') + '. Ref: ' + ref);
       })(),
       onClickWsp: () => {
+        if (s.leadId) {
+          clearTimeout(this._timer);
+          const lead = this.construirLead(true);
+          track('lead_whatsapp', { protege: lead.protege, personas: lead.edades.length, utm_source: lead.utm_source, utm_campaign: lead.utm_campaign });
+          this._firma = '';
+          this.guardar(true);
+          this.setState({ wspClick: true });
+          return;
+        }
         const sel = elegidos.length ? elegidos : planes.slice(0, 3);
         const lead = {
-          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), landing: 'con-planes',
           canal: 'whatsapp_click', protege: GRUPO_TXT[s.grupo] || 'Sin indicar',
           edades: [{ rel: 'titular', edad: s.edad }, ...s.personas.map(p => ({ rel: p.rel, edad: p.edad }))],
           sueldo_liquido: s.sueldoPuesto && s.monto > 0 ? s.monto : null,
