@@ -14,7 +14,8 @@ const COLUMNAS = [
   'Consentimiento', 'ID', 'Estado', 'Notas', 'Última actualización'
 ];
 // Columnas que, una vez escritas, no se pisan con los envíos siguientes.
-const NO_PISAR = ['Fecha', 'Notas'];
+// El ID tampoco: si la persona vuelve otro día (otro ID), se sigue usando su fila original.
+const NO_PISAR = ['Fecha', 'Notas', 'ID'];
 
 const BUSCA = { precio: 'Pagar menos', cobertura: 'Mejor cobertura', equilibrio: 'Equilibrio' };
 const GRUPOS = { yo: 'Solo yo', pareja: 'En pareja', hijos: 'Con mis hijos', mayores: 'Mayores de 60' };
@@ -75,7 +76,7 @@ function doPost(e) {
 
     // El candado evita que dos envíos seguidos del mismo caso creen dos filas.
     lock.waitLock(20000);
-    const antes = guardarFila(datos);
+    const antes = guardarFila(datos, completo);
     lock.releaseLock();
 
     // Correo solo la primera vez que el caso queda terminado.
@@ -92,8 +93,10 @@ function doPost(e) {
   }
 }
 
-// Crea la fila o, si ya existe una con el mismo ID, la completa. Devuelve el estado que tenía antes (o null si es nueva).
-function guardarFila(datos) {
+// Una sola fila por persona: busca primero por ID (mismo registro en curso) y si no, por número de WhatsApp
+// (la persona vuelve otro día o desde otro celular). Si la encuentra, la actualiza; si no, crea una nueva.
+// Devuelve el estado que tenía antes (o null si es nueva).
+function guardarFila(datos, completo) {
   const libro = SpreadsheetApp.getActiveSpreadsheet();
   const hoja = libro.getSheetByName(NOMBRE_HOJA) || libro.insertSheet(NOMBRE_HOJA);
   if (hoja.getLastRow() === 0) {
@@ -110,7 +113,7 @@ function guardarFila(datos) {
   // El apóstrofo inicial hace que Sheets guarde el WhatsApp como texto (si no, lo convierte en número y pierde el +).
   const valor = t => (t === 'WhatsApp' && datos[t] ? "'" + datos[t] : (t in datos ? datos[t] : ''));
 
-  const fila = buscarFilaPorId(hoja, titulos, datos['ID']);
+  const fila = buscarFilaPorId(hoja, titulos, datos['ID']) || buscarFilaPorWhatsApp(hoja, titulos, datos['WhatsApp']);
   if (!fila) {
     // Valores por defecto solo al crear la fila, para que un envío posterior incompleto no los pise.
     if (!datos['Nombre']) datos['Nombre'] = '(sin datos: solo abrió WhatsApp)';
@@ -128,6 +131,8 @@ function guardarFila(datos) {
   const nuevos = titulos.map((t, i) => {
     if (NO_PISAR.indexOf(t) !== -1 && actuales[i] !== '') return actuales[i];
     if (t === 'Estado' && !estadoEditable) return actuales[i];
+    // Si el caso ya estaba enviado, un nuevo intento a medias no hace retroceder el paso alcanzado.
+    if (t === 'Paso alcanzado' && !estadoEditable && !completo && actuales[i] !== '') return actuales[i];
     const v = valor(t);
     if (v !== '' && v !== null && v !== undefined) return v;
     // Al reescribir el WhatsApp que ya estaba, se le vuelve a poner el apóstrofo para que no pierda el +.
@@ -144,6 +149,24 @@ function buscarFilaPorId(hoja, titulos, id) {
   if (!id || col === 0 || ultima < 2) return 0;
   const celda = hoja.getRange(2, col, ultima - 1, 1).createTextFinder(String(id)).matchEntireCell(true).findNext();
   return celda ? celda.getRow() : 0;
+}
+
+// Compara solo los últimos 9 dígitos, así +56 9 1234 5678, 56912345678 y 912345678 cuentan como el mismo número.
+function buscarFilaPorWhatsApp(hoja, titulos, whatsapp) {
+  const clave = soloNueveDigitos(whatsapp);
+  const col = titulos.indexOf('WhatsApp') + 1;
+  const ultima = hoja.getLastRow();
+  if (!clave || col === 0 || ultima < 2) return 0;
+  const valores = hoja.getRange(2, col, ultima - 1, 1).getValues();
+  for (let i = 0; i < valores.length; i++) {
+    if (soloNueveDigitos(valores[i][0]) === clave) return i + 2;
+  }
+  return 0;
+}
+
+function soloNueveDigitos(v) {
+  const d = String(v || '').replace(/\D/g, '');
+  return d.length >= 9 ? d.slice(-9) : '';
 }
 
 // Enlace para que el equipo le escriba a la persona con el saludo ya escrito (habla Nexo Salud, sin nombres).
