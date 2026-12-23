@@ -49,7 +49,7 @@ export default async function CotizaPage({ searchParams }: Props) {
               ))}
             </ol>
             <p className={styles.note}>
-              Valores referenciales. Un agente registrado confirma la cotización oficial.
+              Valores referenciales. Antes de firmar, confirmamos contigo la cotización oficial.
             </p>
           </>
         ) : (

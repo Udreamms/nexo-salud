@@ -27,7 +27,7 @@ export const BENEFICIOS: ReadonlyArray<{ icono: IconName; titulo: string; texto:
   {
     icono: "people",
     titulo: "Especialistas que te hablan en simple",
-    texto: "Agentes registrados en la Superintendencia de Salud, sin presión.",
+    texto: "Agentes certificados por la Superintendencia de Salud, sin presión.",
   },
   {
     icono: "document",
@@ -57,7 +57,7 @@ export const PREGUNTAS: ReadonlyArray<{ pregunta: string; respuesta: string }> =
   {
     pregunta: "¿Por qué es gratis?",
     respuesta:
-      "Porque la Isapre le paga una comisión al agente cuando te cambias. Tu plan cuesta exactamente lo mismo que si fueras directo, y el orden de los planes depende solo de lo que más te conviene a ti.",
+      "Orientarte para que elijas bien es parte de nuestro trabajo. Nuestro equipo cuenta con agentes certificados por la Superintendencia de Salud. El orden de los planes depende solo de lo que más te conviene a ti.",
   },
   {
     pregunta: "¿Tengo que dejar mis datos para ver los planes?",
@@ -71,7 +71,7 @@ export const PREGUNTAS: ReadonlyArray<{ pregunta: string; respuesta: string }> =
   {
     pregunta: "¿El precio que veo es el final?",
     respuesta:
-      "En UF es el mismo que cobra la Isapre. En pesos es aproximado porque depende de la UF del mes. Un agente registrado confirma la cotización oficial antes de firmar.",
+      "En UF es el mismo que cobra la Isapre. En pesos es aproximado porque depende de la UF del mes. Antes de firmar, confirmamos contigo la cotización oficial.",
   },
   {
     pregunta: "¿Mi bebé paga plan?",

@@ -13,7 +13,7 @@ export function Footer() {
               <span className={styles.sub}>salud</span>
             </div>
             <span className={styles.tagline}>
-              Comparamos, explicamos y te conectamos con un agente registrado.
+              Comparamos, explicamos y te acompañamos hasta elegir.
             </span>
           </div>
           <div className={styles.col}>
@@ -28,8 +28,8 @@ export function Footer() {
         </div>
         <p className={styles.legal}>
           Nexo entrega información general y comparaciones referenciales. La asesoría, la
-          cotización oficial y la firma del contrato las realiza una asesora autorizada por la
-          Superintendencia de Salud. Tus datos se comparten solo con tu autorización.
+          cotización oficial y la firma del contrato las realiza el equipo de Nexo Salud, con agentes
+          certificados por la Superintendencia de Salud. Tus datos se comparten solo con tu autorización.
         </p>
       </div>
     </footer>
