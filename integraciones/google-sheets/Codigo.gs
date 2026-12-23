@@ -43,8 +43,10 @@ function doPost(e) {
       .map(p => [p.isapre, p.plan, p.valor_uf ? p.valor_uf + ' UF' : ''].filter(Boolean).join(' '))
       .join(' | ');
 
+    // "WhatsApp directo": tocó el botón de WhatsApp de la web y dejó solo su número.
+    const directo = lead.origen === 'whatsapp_directo';
     let estado;
-    if (!tieneContacto) estado = 'Clic WhatsApp';
+    if (!tieneContacto) estado = directo ? 'WhatsApp directo' : 'Clic WhatsApp';
     else if (completo) estado = 'Nuevo';
     else estado = 'Incompleto (paso ' + (lead.paso || 1) + ' de ' + (lead.pasos || 3) + ')';
 
@@ -60,7 +62,7 @@ function doPost(e) {
       'Edades': edades,
       'Planes vistos': planes,
       'Paso alcanzado': lead.paso ? lead.paso + ' de ' + (lead.pasos || 3) + (completo ? ' (enviado)' : '') : '',
-      'Abrió WhatsApp': lead.whatsapp_abierto ? 'Sí' : '',
+      'Abrió WhatsApp': lead.whatsapp_abierto ? (directo ? 'Sí, directo' : 'Sí') : '',
       'Landing': lead.landing || '',
       'Fuente': utm.utm_source || '',
       'Medio': utm.utm_medium || '',
@@ -80,7 +82,7 @@ function doPost(e) {
     lock.releaseLock();
 
     // Correo solo la primera vez que el caso queda terminado.
-    const yaAvisado = antes && antes.estado && antes.estado.indexOf('Incompleto') !== 0;
+    const yaAvisado = antes && !estadoPendiente(antes.estado);
     if (tieneContacto && completo && !yaAvisado) {
       try { avisarPorCorreo(lead, datos, fono); } catch (err) { console.error('Correo', err); }
     }
@@ -116,7 +118,7 @@ function guardarFila(datos, completo) {
   const fila = buscarFilaPorId(hoja, titulos, datos['ID']) || buscarFilaPorWhatsApp(hoja, titulos, datos['WhatsApp']);
   if (!fila) {
     // Valores por defecto solo al crear la fila, para que un envío posterior incompleto no los pise.
-    if (!datos['Nombre']) datos['Nombre'] = '(sin datos: solo abrió WhatsApp)';
+    if (!datos['Nombre']) datos['Nombre'] = datos['Estado'] === 'WhatsApp directo' ? '(llegó directo por WhatsApp)' : '(sin datos: solo abrió WhatsApp)';
     if (!datos['Fuente']) datos['Fuente'] = 'web';
     if (!datos['Consentimiento']) datos['Consentimiento'] = 'No';
     hoja.appendRow(titulos.map(valor));
@@ -127,7 +129,9 @@ function guardarFila(datos, completo) {
   const actuales = rango.getValues()[0];
   const estadoAntes = String(actuales[titulos.indexOf('Estado')] || '');
   // Si el equipo ya cambió el Estado a mano (Respondió, Llamada...), no se toca.
-  const estadoEditable = estadoAntes === '' || estadoAntes.indexOf('Incompleto') === 0;
+  // Un toque al botón de WhatsApp (sin nombre) tampoco cambia el Estado de una fila que ya existía.
+  const soloWhatsApp = datos['Estado'] === 'WhatsApp directo' || datos['Estado'] === 'Clic WhatsApp';
+  const estadoEditable = estadoPendiente(estadoAntes) && !(soloWhatsApp && estadoAntes !== '');
   const nuevos = titulos.map((t, i) => {
     if (NO_PISAR.indexOf(t) !== -1 && actuales[i] !== '') return actuales[i];
     if (t === 'Estado' && !estadoEditable) return actuales[i];
@@ -141,6 +145,12 @@ function guardarFila(datos, completo) {
   });
   rango.setValues([nuevos]);
   return { estado: estadoAntes };
+}
+
+// Estados que el formulario todavía puede avanzar (y que aún no generaron correo de aviso).
+function estadoPendiente(estado) {
+  const e = String(estado || '');
+  return e === '' || e.indexOf('Incompleto') === 0 || e === 'WhatsApp directo' || e === 'Clic WhatsApp';
 }
 
 function buscarFilaPorId(hoja, titulos, id) {
