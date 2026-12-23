@@ -43,7 +43,7 @@ export default function PrivacidadPage() {
 
         <h2>Con quién los compartimos</h2>
         <p>
-          Con la asesora autorizada por la Superintendencia de Salud que atiende tu caso. Solo los
+          Solo con el equipo de Nexo Salud que atiende tu caso. Los
           compartimos con una Isapre si tú decides avanzar con una cotización oficial y lo autorizas.
           No vendemos tus datos.
         </p>
@@ -51,9 +51,9 @@ export default function PrivacidadPage() {
         <h2>Dónde guardamos tus datos</h2>
         <p>
           Guardamos tus datos en Google Workspace (Google Sheets y Gmail), un servicio que usamos para
-          ordenar las cotizaciones y avisar a tu asesora. Sus servidores pueden estar fuera de Chile.
-          Google solo los guarda por encargo nuestro y no los usa para otros fines. Solo Nexo Salud y
-          tu asesora tienen acceso.
+          ordenar las cotizaciones y avisar a nuestro equipo. Sus servidores pueden estar fuera de Chile.
+          Google solo los guarda por encargo nuestro y no los usa para otros fines. Solo Nexo Salud
+          tiene acceso.
         </p>
 
         <h2>Base y plazo</h2>

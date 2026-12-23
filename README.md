@@ -80,7 +80,6 @@ Estado al 18 de diciembre de 2026. Nexo Pro está en pausa; el foco es la v1 de 
 - [ ] Aviso automático por WhatsApp: conectar la API oficial de WhatsApp de Meta (cuenta propia). Hoy cada caso llega a la hoja y por correo.
 - [ ] Liberar espacio en el Drive de admin.nexosalud@gmail.com: aparece como lleno, y si Gmail se llena dejan de llegar los avisos.
 - [ ] Borrar las filas de prueba de la hoja "Leads" antes de lanzar.
-- [ ] Sección "Quién te asesora" (hoy oculta en las dos landings): ya dice "Andrea" y "Asesora autorizada por la Superintendencia de Salud", sin `[COMPLETAR]`. Para mostrarla, quitar `display: none` en `<section id="asesora">`; si se quiere, agregar foto y N° de registro de la Superintendencia.
 - [ ] Instalar GA4 y el píxel de Meta (faltan los IDs). La landing ya envía los eventos `cotizador_inicio`, `cotizador_paso`, `lead_whatsapp` y `click_whatsapp_directo` si están instalados.
 - [ ] Desplegar `frontend` en Vercel y apuntar el dominio www.nexosalud.cl.
 - [ ] Definir la URL de los anuncios (por ejemplo `https://www.nexosalud.cl/landing/simple?utm_source=meta&utm_campaign=...`) o mover la landing simple a la portada.
@@ -93,7 +92,7 @@ Estado al 18 de diciembre de 2026. Nexo Pro está en pausa; el foco es la v1 de 
 ### 3. Landing con planes (`con-planes/`)
 
 - [ ] Usa 6 planes de muestra; necesita la base de planes real.
-- [ ] Mismos pendientes de asesora y medición que la simple.
+- [ ] Mismos pendientes de medición que la simple.
 
 ### 4. Backend (`backend/`, para después de la v1)
 
