@@ -237,8 +237,9 @@ details[open] summary::after { content: '–'; }
 </sc-if>
 <sc-if value="{{paso2}}">
 <span style="font-size: 24px; font-weight: 500; color: #1C1F3A; letter-spacing: -0.01em">¿Dónde te enviamos tu comparación?</span>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">Tu nombre<input type="text" autocomplete="given-name" value="{{nombre}}" onchange="{{onNombre}}" placeholder="Ej: Ignacia Fernández" style="font: inherit; font-size: 16px; font-weight: 500; color: #1C1F3A; padding: 12px; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF; font-weight: 400"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">Tu WhatsApp<span style="display: flex; align-items: center; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF; padding-left: 12px"><span style="font-size: 16px; font-weight: 500; white-space: nowrap">+56 9</span><input type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-local" value="{{fono}}" onchange="{{onFono}}" placeholder="1234 5678" aria-label="Número de WhatsApp, 8 dígitos después de +56 9" style="flex: 1 1 auto; min-width: 0; font: inherit; font-size: 16px; padding: 12px 10px; border: 0; outline: none; background: transparent; color: #1C1F3A"></span></label>
+<span style="font-size: 13px; color: #6E7085; margin-top: -6px"><span style="color: #C2410C">*</span> Obligatorio</span>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A"><span>Nombre y apellido<span style="color: #C2410C" aria-hidden="true"> *</span></span><input type="text" autocomplete="name" required="" aria-required="true" value="{{nombre}}" onchange="{{onNombre}}" placeholder="Ej: Ignacia Fernández" style="font: inherit; font-size: 16px; font-weight: 500; color: #1C1F3A; padding: 12px; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A"><span>WhatsApp<span style="color: #C2410C" aria-hidden="true"> *</span></span><span style="display: flex; align-items: center; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF; padding-left: 12px"><span style="font-size: 16px; font-weight: 500; white-space: nowrap">+56 9</span><input type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-local" required="" aria-required="true" value="{{fono}}" onchange="{{onFono}}" placeholder="1234 5678" aria-label="Número de WhatsApp, 8 dígitos después de +56 9" style="flex: 1 1 auto; min-width: 0; font: inherit; font-size: 16px; padding: 12px 10px; border: 0; outline: none; background: transparent; color: #1C1F3A"></span></label>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #4B4E63; cursor: pointer"><input type="checkbox" onchange="{{onAcepta}}" style="width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; accent-color: #4A418A"><span>Acepto que Nexo Salud me contacte por WhatsApp sobre mi cotización, según la <a href="#privacidad" onclick="{{onPrivacidad}}" style="color: #4A418A; text-decoration: underline; text-underline-offset: 2px">política de privacidad</a>.</span></label>
 <div style="display: flex; gap: 10px"><button type="button" onclick="{{a1}}" style="font: inherit; font-weight: 500; font-size: 15px; padding: 14px 18px; border-radius: 999px; border: 1px solid #DCD8D0; background: #FFFFFF; color: #4B4E63; cursor: pointer; flex: 0 0 auto">← Volver</button>
 <sc-if value="{{ok3}}"><button type="button" onclick="{{onContacto}}" class="nx-cta" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; cursor: pointer; box-shadow: 0 10px 24px rgba(43,36,89,0.28)">Siguiente paso →</button></sc-if>
@@ -330,7 +331,7 @@ details[open] summary::after { content: '–'; }
 
 <section id="preguntas" aria-label="Preguntas frecuentes" style="background: #FFFFFF">
 <div style="max-width: 1280px; margin: 0 auto; padding: 88px 28px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-weight: 500; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; color: #1C1F3A">Preguntas frecuentes</h2><p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #4B4E63">¿Tienes otra duda? Escríbenos y te respondemos en simple.</p><a href="https://wa.me/56984059026?text=Hola%2C%20vengo%20de%20la%20web%20de%20Nexo%20Salud%20y%20tengo%20una%20duda%20sobre%20mi%20Isapre." target="_blank" rel="noopener" onclick="{{onAprende}}" style="color: #1C1F3A; font-weight: 500; font-size: 15px; text-decoration: none; border-bottom: 1px solid #1C1F3A; padding-bottom: 2px; align-self: flex-start">Escríbenos por WhatsApp →</a></div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-weight: 500; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; color: #1C1F3A">Preguntas frecuentes</h2><p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #4B4E63">¿Tienes otra duda? Escríbenos y te respondemos en simple.</p><a href="{{wspDuda}}" target="_blank" rel="noopener" onclick="{{onAprende}}" style="color: #1C1F3A; font-weight: 500; font-size: 15px; text-decoration: none; border-bottom: 1px solid #1C1F3A; padding-bottom: 2px; align-self: flex-start">Escríbenos por WhatsApp →</a></div>
 <div style="flex: 999 1 640px; min-width: 0; border-top: 1px solid #E4E0D8"><details style="border-bottom: 1px solid #E4E0D8; padding: 20px 0"><summary style="font-weight: 500; font-size: 17px; color: #1C1F3A; cursor: pointer">¿Cuánto cuesta la asesoría?</summary><p style="margin: 10px 0 0; color: #4B4E63; line-height: 1.6; font-size: 15.5px">Nada. Comparar las Isapres y recibir asesoría es gratis para ti.</p></details><details style="border-bottom: 1px solid #E4E0D8; padding: 20px 0"><summary style="font-weight: 500; font-size: 17px; color: #1C1F3A; cursor: pointer">¿Por qué es gratis?</summary><p style="margin: 10px 0 0; color: #4B4E63; line-height: 1.6; font-size: 15.5px">Orientarte para que elijas bien es parte de nuestro trabajo. Nuestro equipo cuenta con agentes certificados por la Superintendencia de Salud. No pagas nada por la asesoría.</p></details><details style="border-bottom: 1px solid #E4E0D8; padding: 20px 0"><summary style="font-weight: 500; font-size: 17px; color: #1C1F3A; cursor: pointer">¿Qué pasa después de enviar mis datos?</summary><p style="margin: 10px 0 0; color: #4B4E63; line-height: 1.6; font-size: 15.5px">Te escribimos por WhatsApp en horario hábil con tus mejores opciones y te explica cada una en simple.</p></details><details style="border-bottom: 1px solid #E4E0D8; padding: 20px 0"><summary style="font-weight: 500; font-size: 17px; color: #1C1F3A; cursor: pointer">Estoy en Fonasa, ¿me pueden ayudar?</summary><p style="margin: 10px 0 0; color: #4B4E63; line-height: 1.6; font-size: 15.5px">Sí. Revisamos tu caso según tu sueldo, tu edad y tu familia, y te mostramos qué planes de Isapre calzan con tu 7%.</p></details><details style="border-bottom: 1px solid #E4E0D8; padding: 20px 0"><summary style="font-weight: 500; font-size: 17px; color: #1C1F3A; cursor: pointer">¿Qué necesito para cotizar?</summary><p style="margin: 10px 0 0; color: #4B4E63; line-height: 1.6; font-size: 15.5px">Solo tu Isapre o Fonasa actual, tu sueldo aproximado y las edades de quienes quieres proteger.</p></details></div>
 </div>
 </section>
@@ -353,7 +354,19 @@ details[open] summary::after { content: '–'; }
 </div>
 </footer>
 
-<a href="#cotizar" aria-label="Escríbenos por WhatsApp" style="position: fixed; right: 22px; bottom: 22px; z-index: 5; width: 56px; height: 56px; border-radius: 50%; background: #1FA855; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,0.18)"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"></path></svg></a>
+<sc-if value="{{wspAbierto}}"><div role="dialog" aria-modal="true" aria-labelledby="wsp-titulo" style="position: fixed; inset: 0; z-index: 20; background: rgba(28,31,58,0.55); display: flex; align-items: flex-end; justify-content: center; padding: 16px">
+<div style="width: 100%; max-width: 420px; background: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); margin-bottom: max(0px, calc(50vh - 220px))">
+<span id="wsp-titulo" style="font-size: 22px; font-weight: 500; color: #1C1F3A; letter-spacing: -0.01em">Escríbenos por WhatsApp</span>
+<span style="font-size: 15px; line-height: 1.5; color: #4B4E63">Déjanos tu número y te abrimos WhatsApp con el mensaje listo. Así podemos responderte aunque se corte la conversación.</span>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A"><span>Tu WhatsApp<span style="color: #C2410C" aria-hidden="true"> *</span></span><span style="display: flex; align-items: center; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF; padding-left: 12px"><span style="font-size: 16px; font-weight: 500; white-space: nowrap">+56 9</span><input type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-local" required="" aria-required="true" value="{{wspFono}}" onchange="{{onWspFono}}" placeholder="1234 5678" aria-label="Número de WhatsApp, 8 dígitos después de +56 9" style="flex: 1 1 auto; min-width: 0; font: inherit; font-size: 16px; padding: 12px 10px; border: 0; outline: none; background: transparent; color: #1C1F3A"></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #4B4E63; cursor: pointer"><input type="checkbox" onchange="{{onWspAcepta}}" style="width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; accent-color: #12924A"><span>Acepto que Nexo Salud me contacte por WhatsApp, según la <a href="#privacidad" onclick="{{onPrivacidadWsp}}" style="color: #4A418A; text-decoration: underline; text-underline-offset: 2px">política de privacidad</a>.</span></label>
+<sc-if value="{{wspOk}}"><a href="{{wspLink}}" target="_blank" rel="noopener" onclick="{{onWspAbrir}}" class="nx-wsp" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #25C266 0%, #12924A 100%); display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none">Abrir WhatsApp</a></sc-if>
+<sc-if value="{{!wspOk}}"><button type="button" disabled="" aria-disabled="true" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #25C266 0%, #12924A 100%); opacity: 0.4; cursor: not-allowed">Abrir WhatsApp</button></sc-if>
+<span style="font-size: 13px; color: #6E7085">{{wspAyuda}}</span>
+<button type="button" onclick="{{onWspCerrar}}" style="font: inherit; font-size: 15px; padding: 10px; border: 0; background: transparent; color: #4B4E63; cursor: pointer">Cancelar</button>
+</div></div></sc-if>
+
+<a href="{{wspBoton}}" target="_blank" rel="noopener" onclick="{{onBotonWsp}}" aria-label="Escríbenos por WhatsApp" style="position: fixed; right: 22px; bottom: 22px; z-index: 5; width: 56px; height: 56px; border-radius: 50%; background: #1FA855; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,0.18)"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"></path></svg></a>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#6D4AFF&quot;,&quot;options&quot;:[&quot;#6D4AFF&quot;,&quot;#8B5CF6&quot;,&quot;#5B3FD9&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:5000}}">
@@ -422,6 +435,14 @@ const GRAD = 'linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%)';
 const PREVISIONES = ['Fonasa', 'Banmédica', 'Colmena', 'Consalud', 'Cruz Blanca', 'Esencial', 'Nueva Masvida', 'Vida Tres', 'No tengo / no sé'];
 const RANGOS = ['Hasta $700.000', '$700.000 a $1.000.000', '$1.000.000 a $1.500.000', '$1.500.000 a $2.500.000', 'Más de $2.500.000'];
 const PREFS = [['precio', 'Pagar menos'], ['cobertura', 'Mejor cobertura'], ['equilibrio', 'Equilibrio']];
+// Nombre y apellido: al menos dos palabras de 2 letras o más (Ej: "Ignacia Fernández").
+const nombreCompleto = n => String(n || '').trim().split(/\s+/).filter(w => w.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '').length >= 2).length >= 2;
+// Mensajes que quedan escritos al abrir WhatsApp desde el botón verde o desde "Escríbenos por WhatsApp" en Preguntas.
+const MSG_WSP = {
+  boton: 'Hola, vengo de la web de Nexo Salud y quiero comparar planes de Isapre.',
+  duda: 'Hola, vengo de la web de Nexo Salud y tengo una duda sobre mi Isapre.'
+};
+const linkWsp = texto => 'https://wa.me/' + WSP_NEXO + '?text=' + encodeURIComponent(texto);
 // Guarda el lead: 1) webhook si está configurado, 2) base de datos de la página publicada, 3) copia local. Nunca bloquea.
 async function guardarLead(lead, salida) {
   // Google Apps Script no responde CORS: se envía como texto plano en modo no-cors (la respuesta no se lee).
@@ -441,7 +462,7 @@ async function guardarLead(lead, salida) {
 }
 
 class Component extends DCLogic {
-  state = { paso: 1, prevision: '', rango: '', pref: 'equilibrio', grupo: '', edad: null, personas: [], nombre: '', fono: '', acepta: false, leadId: null };
+  state = { paso: 1, prevision: '', rango: '', pref: 'equilibrio', grupo: '', edad: null, personas: [], nombre: '', fono: '', acepta: false, leadId: null, wspModal: '', wspFono: '', wspAcepta: false };
 
   // Arma el caso con lo que la persona lleva escrito. completo = true solo al apretar "Enviar mi caso".
   construirLead(completo) {
@@ -480,6 +501,15 @@ class Component extends DCLogic {
     }
   }
 
+  // Abre el cuadro que pide el WhatsApp. Si la persona ya dejó su contacto en el formulario, va directo a WhatsApp.
+  abrirWsp(e, tipo) {
+    const s = this.state;
+    track(tipo === 'duda' ? 'click_whatsapp_dudas' : 'click_whatsapp_boton', { utm_campaign: UTM.utm_campaign || '' });
+    if (s.leadId && /^\d{8}$/.test(s.fono)) return;
+    try { e.preventDefault(); } catch (err) {}
+    this.setState({ wspModal: tipo, wspFono: s.wspFono || s.fono, wspAcepta: false });
+  }
+
   setPersona(i, cambios) {
     this.setState({ personas: this.state.personas.map((p, j) => (j === i ? { ...p, ...cambios } : p)) });
   }
@@ -500,7 +530,7 @@ class Component extends DCLogic {
     const ejTit = (GRUPOS.find(g => g[0] === s.grupo) || GRUPOS[0])[2];
     const ok1 = !!s.prevision && !!s.rango;
     const ok2 = !!s.grupo && titular !== null;
-    const ok3 = s.nombre.trim().length >= 2 && /^\d{8}$/.test(s.fono) && s.acepta;
+    const ok3 = nombreCompleto(s.nombre) && /^\d{8}$/.test(s.fono) && s.acepta;
     const quienes = titular === null ? '' : [titular + ' años (yo)', ...cargas.map(p => REL[p.rel].toLowerCase() + ' ' + (p.edad < 2 ? 'menor de 2 años' : p.edad + ' años'))].join(', ');
     const prefTxt = (PREFS.find(p => p[0] === s.pref) || PREFS[2])[1];
     const msg = 'Hola, soy ' + s.nombre.trim() + '. Quiero comparar planes de Isapre. Hoy estoy en: ' + s.prevision + '. Sueldo líquido: ' + s.rango + '. Busco: ' + prefTxt.toLowerCase() + '. Somos: ' + quienes + '. Ref: ' + ((UTM.utm_campaign || 'web').slice(0, 30));
@@ -535,7 +565,7 @@ class Component extends DCLogic {
       onFono: e => this.setState({ fono: String(e.target.value).replace(/\D/g, '').slice(0, 8) }),
       onPrivacidad: () => { try { const d = document.getElementById('privacidad'); if (d) d.open = true; } catch (err) {} },
       onAcepta: e => this.setState({ acepta: !!e.target.checked }),
-      ayuda3: s.nombre.trim().length < 2 ? 'Escribe tu nombre.' : !/^\d{8}$/.test(s.fono) ? 'Escribe los 8 dígitos de tu WhatsApp.' : !s.acepta ? 'Marca la casilla para continuar.' : 'Con esto ya podemos ayudarte. Queda una última pregunta.',
+      ayuda3: !s.nombre.trim() ? 'Escribe tu nombre y apellido.' : !nombreCompleto(s.nombre) ? 'Escribe también tu apellido.' : !/^\d{8}$/.test(s.fono) ? 'Escribe los 8 dígitos de tu WhatsApp.' : !s.acepta ? 'Marca la casilla para continuar.' : 'Con esto ya podemos ayudarte. Queda una última pregunta.',
       wsp,
       hayWsp: !!WSP_NEXO,
       fonoFmt: '+56 9 ' + s.fono.slice(0, 4) + ' ' + s.fono.slice(4),
@@ -561,7 +591,33 @@ class Component extends DCLogic {
       onOtra: () => { this._firma = ''; this.setState({ paso: 1, nombre: '', fono: '', acepta: false, leadId: null }); },
       a1: () => this.ir(1), a2: () => this.ir(2), a3: () => this.ir(3),
       onInicio: () => {},
-      onAprende: () => track('click_whatsapp_dudas')
+      onAprende: e => this.abrirWsp(e, 'duda'),
+      // Botón verde y enlace de Preguntas: primero pedimos el WhatsApp (queda en la hoja), luego se abre WhatsApp.
+      wspBoton: linkWsp(MSG_WSP.boton), wspDuda: linkWsp(MSG_WSP.duda),
+      onBotonWsp: e => this.abrirWsp(e, 'boton'),
+      wspAbierto: !!s.wspModal, wspFono: s.wspFono,
+      wspOk: /^\d{8}$/.test(s.wspFono) && s.wspAcepta,
+      wspAyuda: !/^\d{8}$/.test(s.wspFono) ? 'Escribe los 8 dígitos de tu WhatsApp.' : !s.wspAcepta ? 'Marca la casilla para continuar.' : 'Listo: toca Abrir WhatsApp.',
+      wspLink: linkWsp(MSG_WSP[s.wspModal] || MSG_WSP.boton),
+      onWspFono: e => this.setState({ wspFono: String(e.target.value).replace(/\D/g, '').slice(0, 8) }),
+      onWspAcepta: e => this.setState({ wspAcepta: !!e.target.checked }),
+      onPrivacidadWsp: () => { this.setState({ wspModal: '' }); try { const d = document.getElementById('privacidad'); if (d) d.open = true; } catch (err) {} },
+      onWspCerrar: () => this.setState({ wspModal: '' }),
+      onWspAbrir: () => {
+        const s2 = this.state;
+        const fono = s2.wspFono;
+        // Va a la hoja como "WhatsApp directo". Si el número ya está en la hoja, se marca en su misma fila.
+        const lead = {
+          id: s2.leadId || 'wsp-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          landing: 'simple', origen: 'whatsapp_directo', completo: false, whatsapp_abierto: true,
+          whatsapp: '+569' + fono, fecha: new Date().toISOString(),
+          utm_source: UTM.utm_source || '', utm_campaign: UTM.utm_campaign || '', utm: UTM, consentimiento: true
+        };
+        track('lead_whatsapp_directo', { origen: s2.wspModal, utm_source: lead.utm_source, utm_campaign: lead.utm_campaign });
+        guardarLead(lead, true);
+        // El enlace del botón abre WhatsApp en este mismo clic. El número queda cargado en el formulario.
+        this.setState({ wspModal: '', fono: s2.fono || fono, acepta: s2.acepta || s2.wspAcepta });
+      }
     };
   }
 }
