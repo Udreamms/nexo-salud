@@ -1,16 +1,17 @@
-// Nexo Salud: recibe cada lead de las landings, lo guarda en la hoja "Leads" y avisa a Andrea por correo.
+// Nexo Salud: recibe cada lead de las landings, lo guarda en la hoja "Leads" y avisa al equipo por correo.
 // Se pega en la Google Sheet: Extensiones > Apps Script. Ver la guía en este mismo folder (README.md).
 //
 // Las landings mandan el caso varias veces mientras la persona avanza (siempre con el mismo ID):
 // la primera vez se crea la fila y las siguientes se completa esa misma fila. Así queda guardado
-// el contacto aunque la persona no termine. El correo a Andrea sale una sola vez, cuando termina.
+// el contacto aunque la persona no termine. El correo de aviso sale una sola vez, cuando termina.
+// Landing simple: 1) a quién proteges, 2) nombre y WhatsApp, 3) situación y envío (abre WhatsApp).
 
 const CORREO_AVISOS = 'admin.nexosalud@gmail.com';
 const NOMBRE_HOJA = 'Leads';
 const COLUMNAS = [
-  'Fecha', 'Nombre', 'WhatsApp', 'Previsión', 'Sueldo líquido', 'Busca', 'Grupo', 'Edades', 'Planes vistos',
-  'Landing', 'Fuente', 'Medio', 'Campaña', 'Contenido', 'Término', 'Consentimiento', 'ID', 'Estado', 'Notas',
-  'Última actualización'
+  'Fecha', 'Nombre', 'WhatsApp', 'Previsión', 'Sueldo líquido', 'Busca', 'Grupo', 'Personas', 'Edades', 'Planes vistos',
+  'Paso alcanzado', 'Abrió WhatsApp', 'Landing', 'Fuente', 'Medio', 'Campaña', 'Contenido', 'Término',
+  'Consentimiento', 'ID', 'Estado', 'Notas', 'Última actualización'
 ];
 // Columnas que, una vez escritas, no se pisan con los envíos siguientes.
 const NO_PISAR = ['Fecha', 'Notas'];
@@ -54,8 +55,11 @@ function doPost(e) {
       'Sueldo líquido': sueldo,
       'Busca': BUSCA[lead.preferencia] || lead.preferencia || '',
       'Grupo': GRUPOS[lead.grupo] || lead.protege || lead.grupo || '',
+      'Personas': (lead.edades || []).filter(p => p && p.edad !== null && p.edad !== undefined).length || '',
       'Edades': edades,
       'Planes vistos': planes,
+      'Paso alcanzado': lead.paso ? lead.paso + ' de ' + (lead.pasos || 3) + (completo ? ' (enviado)' : '') : '',
+      'Abrió WhatsApp': lead.whatsapp_abierto ? 'Sí' : '',
       'Landing': lead.landing || '',
       'Fuente': utm.utm_source || '',
       'Medio': utm.utm_medium || '',
@@ -119,7 +123,7 @@ function guardarFila(datos) {
   const rango = hoja.getRange(fila, 1, 1, titulos.length);
   const actuales = rango.getValues()[0];
   const estadoAntes = String(actuales[titulos.indexOf('Estado')] || '');
-  // Si Andrea ya cambió el Estado a mano (Respondió, Llamada...), no se toca.
+  // Si el equipo ya cambió el Estado a mano (Respondió, Llamada...), no se toca.
   const estadoEditable = estadoAntes === '' || estadoAntes.indexOf('Incompleto') === 0;
   const nuevos = titulos.map((t, i) => {
     if (NO_PISAR.indexOf(t) !== -1 && actuales[i] !== '') return actuales[i];
@@ -142,10 +146,10 @@ function buscarFilaPorId(hoja, titulos, id) {
   return celda ? celda.getRow() : 0;
 }
 
-// Enlace para que Andrea le escriba a la persona con el saludo ya escrito.
+// Enlace para que el equipo le escriba a la persona con el saludo ya escrito (habla Nexo Salud, sin nombres).
 function enlaceParaEscribirle(lead, fono) {
   const primerNombre = String(lead.nombre).trim().split(' ')[0];
-  const saludo = 'Hola ' + primerNombre + ', soy Andrea de Nexo Salud. Recibí tu caso de la web y en breve te envío tus mejores opciones de Isapre.';
+  const saludo = 'Hola ' + primerNombre + ', te escribimos de Nexo Salud. Recibimos tu caso de la web y en breve te enviamos tus mejores opciones de Isapre.';
   return 'https://wa.me/' + fono + '?text=' + encodeURIComponent(saludo);
 }
 
@@ -184,8 +188,9 @@ function probar() {
     consentimiento: true, pasos: 3, utm_source: 'prueba', utm_campaign: 'test', utm: { utm_medium: 'manual' }
   };
   const enviar = extra => doPost({ postData: { contents: JSON.stringify(Object.assign({}, base, extra)) } });
-  enviar({ paso: 1, completo: false });
-  enviar({ paso: 2, completo: false, prevision: 'Fonasa', rango_sueldo: '$1.000.000 a $1.500.000', preferencia: 'equilibrio' });
-  enviar({ paso: 3, completo: true, prevision: 'Fonasa', rango_sueldo: '$1.000.000 a $1.500.000', preferencia: 'equilibrio',
-    grupo: 'pareja', edades: [{ rel: 'titular', edad: 32 }, { rel: 'conyuge', edad: 30 }] });
+  const grupo = { grupo: 'pareja', edades: [{ rel: 'titular', edad: 32 }, { rel: 'conyuge', edad: 30 }] };
+  const situacion = { prevision: 'Fonasa', rango_sueldo: '$1.000.000 a $1.500.000', preferencia: 'equilibrio' };
+  enviar(Object.assign({ paso: 2, completo: false }, grupo));
+  enviar(Object.assign({ paso: 3, completo: false }, grupo, situacion));
+  enviar(Object.assign({ paso: 3, completo: true, whatsapp_abierto: true }, grupo, situacion));
 }

@@ -15,7 +15,7 @@ Lo que falta para la v1 está en [Pendientes](#pendientes), al final de este arc
 
 | Carpeta | Responsabilidad | Se despliega en |
 | --- | --- | --- |
-| [`frontend/`](frontend) | Todo lo web: sitio Next.js 15 + React 19 organizado por *features*, y las landings de campaña en `public/landing/` (`/landing/simple` y `/landing/con-planes`). | Vercel (proyecto 1, Root Directory `frontend`) |
+| [`frontend/`](frontend) | Todo lo web: sitio Next.js 15 + React 19 organizado por *features*, y las landings de campaña en `public/landing/`. La portada `/` muestra la landing simple; el sitio Next.js anterior queda en `/inicio` y la versión con planes en `/landing/con-planes`. | Vercel (proyecto 1, Root Directory `frontend`) |
 | [`backend/`](backend) | API Express versionada (`/api/v1`): helmet, CORS con lista blanca, rate limit, validación Zod, auth con Firebase ID tokens. | Vercel (proyecto 2) |
 | [`android/`](android) | App Android (React Native + Expo, TypeScript). | Google Play |
 | [`ios/`](ios) | App iOS (React Native + Expo, TypeScript). | App Store |
@@ -68,7 +68,7 @@ Estado al 18 de diciembre de 2026. Nexo Pro está en pausa; el foco es la v1 de 
 
 ### Hecho
 
-- `frontend/`: sitio Next.js y landings de campaña en `frontend/public/landing/` (`/landing/simple` y `/landing/con-planes`). Se despliega en Vercel con Root Directory `frontend`.
+- `frontend/`: la portada `/` es la landing simple (formulario: a quién proteges → contacto → situación, guarda en la Sheet y abre WhatsApp; testimonios con fotos). Sitio Next.js en `/inicio`, landing con planes en `/landing/con-planes`. Se despliega en Vercel con Root Directory `frontend`.
 - Landing **simple**: formulario de 3 pasos; "Enviar mi caso →" guarda el lead y la persona se queda en la página. Política de privacidad con "Dónde guardamos tus datos" (Google Workspace) y enlace desde la casilla de consentimiento.
 - WhatsApp de Nexo (`56984059026`) configurado en la landing simple, la landing con planes y el botón flotante del sitio (`frontend/src/lib/contacto.ts`).
 - Página `/privacidad` en el sitio, con el mismo texto que la política de la landing simple. La enlazan el pie del sitio y la landing con planes.
@@ -82,12 +82,12 @@ Estado al 18 de diciembre de 2026. Nexo Pro está en pausa; el foco es la v1 de 
 - [ ] Borrar las filas de prueba de la hoja "Leads" antes de lanzar.
 - [ ] Instalar GA4 y el píxel de Meta (faltan los IDs). La landing ya envía los eventos `cotizador_inicio`, `cotizador_paso`, `lead_whatsapp` y `click_whatsapp_directo` si están instalados.
 - [ ] Desplegar `frontend` en Vercel y apuntar el dominio www.nexosalud.cl.
-- [ ] Definir la URL de los anuncios (por ejemplo `https://www.nexosalud.cl/landing/simple?utm_source=meta&utm_campaign=...`) o mover la landing simple a la portada.
+- [ ] Definir la URL de los anuncios con UTM (por ejemplo `https://www.nexosalud.cl/?utm_source=meta&utm_campaign=...`).
 
 ### 2. Contenido
 
 - [ ] Razón social, RUT y correo de contacto para la política de privacidad (hoy el contacto es WhatsApp e Instagram @nexo.salud). Actualizar los dos textos: `/privacidad` y la landing simple.
-- [ ] Testimonios de la portada y de la landing con planes: hoy dicen `[COMPLETAR: testimonio…]`.
+- [ ] Testimonios del sitio Next.js (`/inicio`) y de la landing con planes: hoy dicen `[COMPLETAR: testimonio…]`.
 
 ### 3. Landing con planes (`con-planes/`)
 
