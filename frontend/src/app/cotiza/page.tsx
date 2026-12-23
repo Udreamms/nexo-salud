@@ -58,7 +58,7 @@ export default async function CotizaPage({ searchParams }: Props) {
             <p>Necesitamos al menos una edad para calcular tus planes.</p>
           </>
         )}
-        <Link href="/#cotizar" className={styles.back}>
+        <Link href="/inicio#cotizar" className={styles.back}>
           ← Volver a cotizar
         </Link>
       </main>

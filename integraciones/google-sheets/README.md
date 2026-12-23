@@ -1,6 +1,6 @@
 # Google Sheet de leads (CRM simple)
 
-Las landings (`frontend/public/landing/simple/` y `frontend/public/landing/con-planes/cotiza.html`) envían cada caso a una aplicación web de Google Apps Script. Las landings piden nombre y WhatsApp como primer paso y desde ahí mandan el caso cada vez que la persona cambia algo, siempre con el mismo ID: el script crea la fila la primera vez y después completa esa misma fila. Así queda el contacto aunque la persona no termine. Cuando termina, la fila pasa a Estado "Nuevo" y el script le manda un **correo** a Andrea (una sola vez) con los datos del caso y un enlace para escribirle a la persona por WhatsApp con el saludo ya escrito. El aviso automático por WhatsApp queda para más adelante, con la API oficial de WhatsApp de Meta.
+Las landings (`frontend/public/landing/simple/` y `frontend/public/landing/con-planes/cotiza.html`) envían cada caso a una aplicación web de Google Apps Script. La landing simple pide primero a quién quieres proteger, luego nombre y WhatsApp, y al final la situación; desde el contacto manda el caso cada vez que la persona cambia algo, siempre con el mismo ID: el script crea la fila la primera vez y después completa esa misma fila. Así queda el contacto aunque la persona no termine. Cuando termina, la fila pasa a Estado "Nuevo" y el script manda un **correo** de aviso a admin.nexosalud@gmail.com (una sola vez) con los datos del caso y un enlace para escribirle a la persona por WhatsApp con el saludo ya escrito. El aviso automático por WhatsApp queda para más adelante, con la API oficial de WhatsApp de Meta.
 
 ## Instalar (cuenta admin.nexosalud@gmail.com)
 
@@ -12,13 +12,20 @@ Las landings (`frontend/public/landing/simple/` y `frontend/public/landing/con-p
 
 Si cambias el código después, usa **Implementar → Administrar implementaciones → Editar → Versión nueva** para mantener la misma URL.
 
+## Actualizar el script (misma URL /exec)
+
+1. Abrir la hoja **Leads Nexo Salud** → **Extensiones → Apps Script**.
+2. Borrar todo el código y pegar el nuevo [`Codigo.gs`](Codigo.gs) → **Guardar**.
+3. **Implementar → Administrar implementaciones** → lápiz (Editar) → Versión: **Nueva versión** → **Implementar**. La URL `/exec` no cambia.
+4. Las filas, el Estado y las Notas que ya existen no se tocan. Las columnas nuevas (Personas, Paso alcanzado, Abrió WhatsApp) se agregan solas al final de la hoja con el primer envío.
+
 ## Instalación actual
 
 Hoja **Leads Nexo Salud** en admin.nexosalud@gmail.com, proyecto de Apps Script **Leads Nexo Salud**, publicado como aplicación web. La URL `/exec` ya está en las dos landings.
 
 ## Columnas
 
-Fecha · Nombre · WhatsApp · Previsión · Sueldo líquido · Busca · Grupo · Edades · Planes vistos · Landing · Fuente · Medio · Campaña · Contenido · Término · Consentimiento · ID · Estado · Notas · Última actualización
+Fecha · Nombre · WhatsApp · Previsión · Sueldo líquido · Busca · Grupo · Personas · Edades · Planes vistos · Paso alcanzado · Abrió WhatsApp · Landing · Fuente · Medio · Campaña · Contenido · Término · Consentimiento · ID · Estado · Notas · Última actualización
 
 Estados: Incompleto (paso X de Y), Nuevo, Respondió, Llamada, Cambio, Perdido. "Incompleto" es alguien que dejó su contacto pero no terminó: llámalo igual. Si cambias el Estado a mano, el script ya no lo toca, y nunca pisa la columna Notas. "Clic WhatsApp" marca a quien abrió el chat de Nexo desde la landing con planes sin dejar sus datos (no se manda correo). "Fuente", "Medio", "Campaña", "Contenido" y "Término" vienen de los `utm_*` del anuncio.
 

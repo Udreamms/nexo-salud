@@ -16,7 +16,13 @@ const config: NextConfig = {
   },
   async rewrites() {
     // La web llama a /api/* en su propio dominio y Next lo reenvía al backend (sin CORS).
-    return [{ source: "/api/:path*", destination: `${backendUrl}/api/:path*` }];
+    return {
+      // La portada pública es la landing simple de campañas (formulario de 3 pasos y testimonios).
+      // El sitio Next.js anterior queda en /inicio.
+      beforeFiles: [{ source: "/", destination: "/landing/simple/index.html" }],
+      afterFiles: [{ source: "/api/:path*", destination: `${backendUrl}/api/:path*` }],
+      fallback: [],
+    };
   },
   async headers() {
     return [

@@ -18,11 +18,11 @@ export function Footer() {
           </div>
           <div className={styles.col}>
             <strong>Herramientas</strong>
-            <Link href="/#cotizar">Cotiza tu Isapre</Link>
+            <a href="/#cotizar">Cotiza tu Isapre</a>
           </div>
           <div className={styles.col}>
             <strong>Nexo</strong>
-            <Link href="/#por-que">Quiénes somos</Link>
+            <Link href="/inicio#por-que">Quiénes somos</Link>
             <Link href="/privacidad">Privacidad</Link>
           </div>
         </div>
