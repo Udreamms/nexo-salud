@@ -238,8 +238,9 @@ details[open] summary::after { content: '–'; }
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">¿Dónde estás hoy?<select value="{{prevision}}" onchange="{{onPrevision}}" style="font: inherit; font-size: 16px; font-weight: 500; color: #1C1F3A; padding: 12px; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF"><option value="">Elige tu Isapre o Fonasa</option><sc-for list="{{previsiones}}" as="o"><option value="{{o}}">{{o}}</option></sc-for></select></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">Tu sueldo líquido aproximado<select value="{{rango}}" onchange="{{onRango}}" style="font: inherit; font-size: 16px; font-weight: 500; color: #1C1F3A; padding: 12px; border: 1px solid #DCD8D0; border-radius: 12px; background: #FFFFFF"><option value="">Elige un rango</option><sc-for list="{{rangos}}" as="o"><option value="{{o}}">{{o}}</option></sc-for></select></label>
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #1C1F3A">¿Qué es lo más importante para ti?<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px"><sc-for list="{{prefs}}" as="o"><button type="button" onclick="{{o.on}}" style="font: inherit; font-size: 14px; border-radius: 12px; cursor: pointer; font-weight: 500; padding: 10px 8px; {{o.estilo}}">{{o.t}}</button></sc-for></div></div>
+<div style="display: flex; gap: 10px"><button type="button" onclick="{{a1}}" style="font: inherit; font-weight: 500; font-size: 15px; padding: 14px 18px; border-radius: 999px; border: 1px solid #DCD8D0; background: #FFFFFF; color: #4B4E63; cursor: pointer; flex: 0 0 auto">← Volver</button>
 <sc-if value="{{ok1}}"><button type="button" onclick="{{onSituacion}}" class="nx-cta" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; cursor: pointer">Siguiente paso →</button></sc-if>
-<sc-if value="{{!ok1}}"><button type="button" disabled="" aria-disabled="true" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; opacity: 0.38; cursor: not-allowed">Siguiente paso →</button></sc-if>
+<sc-if value="{{!ok1}}"><button type="button" disabled="" aria-disabled="true" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; opacity: 0.38; cursor: not-allowed">Siguiente paso →</button></sc-if></div>
 </sc-if>
 <sc-if value="{{paso3}}">
 <span style="font-size: 24px; font-weight: 500; color: #1C1F3A; letter-spacing: -0.01em">¿A quién quieres proteger?</span>
@@ -256,8 +257,9 @@ details[open] summary::after { content: '–'; }
 <sc-if value="{{paso4}}">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 18px 0"><span style="width: 64px; height: 64px; border-radius: 50%; background: #E3F5EC; color: #12924A; display: flex; align-items: center; justify-content: center; font-size: 30px">✓</span>
 <span style="font-size: 24px; font-weight: 500; color: #1C1F3A">{{saludo}}</span>
-<span style="font-size: 15.5px; line-height: 1.55; color: #4B4E63; max-width: 380px">Recibimos tu caso. Andrea, tu asesora de Nexo Salud, te escribirá en breve por WhatsApp al <strong style="font-weight: 500; color: #1C1F3A; white-space: nowrap">{{fonoFmt}}</strong> con tus mejores opciones.</span>
-<sc-if value="{{hayWsp}}"><a href="{{wsp}}" target="_blank" rel="noopener" onclick="{{onWspDirecto}}" style="font-size: 14px; color: #12924A; text-decoration: underline; text-underline-offset: 3px">¿Prefieres escribirle tú ahora por WhatsApp?</a></sc-if>
+<span style="font-size: 15.5px; line-height: 1.55; color: #4B4E63; max-width: 380px">Recibimos tu caso. <sc-if value="{{hayWsp}}">Te abrimos WhatsApp con tu mensaje ya escrito: solo aprieta enviar. Andrea, tu asesora de Nexo Salud, te responderá ahí con tus mejores opciones.</sc-if><sc-if value="{{!hayWsp}}">Andrea, tu asesora de Nexo Salud, te escribirá en breve por WhatsApp al <strong style="font-weight: 500; color: #1C1F3A; white-space: nowrap">{{fonoFmt}}</strong>.</sc-if></span>
+<sc-if value="{{hayWsp}}"><a href="{{wsp}}" target="_blank" rel="noopener" onclick="{{onWspDirecto}}" class="nx-wsp" style="font: inherit; font-weight: 500; font-size: 17px; padding: 16px 22px; border: 0; border-radius: 999px; color: #FFFFFF; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: linear-gradient(135deg, #25C266 0%, #12924A 100%); text-decoration: none"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"></path></svg>Abrir WhatsApp</a>
+<span style="font-size: 13px; color: #6E7085">¿No se abrió WhatsApp? Toca el botón.</span></sc-if>
 <button type="button" onclick="{{onOtra}}" style="font: inherit; font-size: 14px; font-weight: 500; color: #4A418A; border: 0; background: none; cursor: pointer">Hacer otra cotización</button></div>
 </sc-if>
 <span style="font-size: 12.5px; color: #6E7085; text-align: center">Gratis · Sin compromiso · Ninguna Isapre paga por aparecer primero</span>
@@ -292,11 +294,11 @@ details[open] summary::after { content: '–'; }
 <section id="asesora" aria-label="Quién te asesora" style="background: #FFFFFF; display: none">
 <div style="max-width: 1280px; margin: 0 auto; padding: 88px 28px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-<div style="flex: 0 0 auto"><div class="nx-ph" style="position: relative; height: 220px; border-radius: 50%; background: linear-gradient(135deg, #ECE8E1 0%, #DDD6CA 100%); color: #8C8477; width: 220px"><span style="position: absolute; right: 14px; bottom: 12px; display: flex; align-items: center; gap: 6px; font-size: 12.5px"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto"><path d="M4 5h16v14H4z"></path><path d="M4 16l4.5-4.5 4 4 2.5-2.5 5 5"></path><path d="M15.5 8.5a1 1 0 1 0 0 2a1 1 0 1 0 0-2z"></path></svg>Foto [COMPLETAR]</span></div></div>
+<div style="flex: 0 0 auto"><div class="nx-ph" aria-hidden="true" style="height: 220px; width: 220px; border-radius: 50%; background: linear-gradient(135deg, #2B2459 0%, #4A418A 50%, #7D72BC 100%); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 88px; font-weight: 500">A</div></div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: #4A418A">QUIÉN TE ASESORA</span>
-<h2 style="margin: 0; font-weight: 500; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; color: #1C1F3A">[COMPLETAR: nombre de la asesora]</h2>
-<p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #4B4E63">Asesora autorizada por la Superintendencia de Salud · N° de registro: [COMPLETAR]</p>
+<h2 style="margin: 0; font-weight: 500; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; color: #1C1F3A">Andrea</h2>
+<p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #4B4E63">Asesora autorizada por la Superintendencia de Salud.</p>
 </div>
 </div>
 </div>
@@ -514,6 +516,7 @@ class Component extends DCLogic {
     const quienes = titular === null ? '' : [titular + ' años (yo)', ...cargas.map(p => REL[p.rel].toLowerCase() + ' ' + (p.edad < 2 ? 'menor de 2 años' : p.edad + ' años'))].join(', ');
     const prefTxt = (PREFS.find(p => p[0] === s.pref) || PREFS[2])[1];
     const msg = 'Hola, soy ' + s.nombre.trim() + '. Quiero comparar planes de Isapre. Hoy estoy en: ' + s.prevision + '. Sueldo líquido: ' + s.rango + '. Busco: ' + prefTxt.toLowerCase() + '. Somos: ' + quienes + '. Ref: ' + ((UTM.utm_campaign || 'web').slice(0, 30));
+    const wsp = 'https://wa.me/' + WSP_NEXO + '?text=' + encodeURIComponent(msg);
     return {
       paso: s.paso, pasoNum: Math.min(3, s.paso), paso1: s.paso === 1, paso2: s.paso === 2, paso3: s.paso === 3, paso4: s.paso === 4,
       pasoTit: ['TU CONTACTO', 'TU SITUACIÓN', 'TU GRUPO', 'LISTO'][s.paso - 1],
@@ -545,7 +548,7 @@ class Component extends DCLogic {
       onPrivacidad: () => { try { const d = document.getElementById('privacidad'); if (d) d.open = true; } catch (err) {} },
       onAcepta: e => this.setState({ acepta: !!e.target.checked }),
       ayuda3: s.nombre.trim().length < 2 ? 'Escribe tu nombre.' : !/^\d{8}$/.test(s.fono) ? 'Escribe los 8 dígitos de tu WhatsApp.' : !s.acepta ? 'Marca la casilla para continuar.' : 'Con esto ya podemos ayudarte. Siguen 2 preguntas rápidas.',
-      wsp: 'https://wa.me/' + WSP_NEXO + '?text=' + encodeURIComponent(msg),
+      wsp,
       hayWsp: !!WSP_NEXO,
       fonoFmt: '+56 9 ' + s.fono.slice(0, 4) + ' ' + s.fono.slice(4),
       onWspDirecto: () => track('click_whatsapp_directo', { utm_campaign: UTM.utm_campaign || '' }),
@@ -560,7 +563,10 @@ class Component extends DCLogic {
         const lead = this.construirLead(true);
         track('lead_whatsapp', { prevision: lead.prevision, personas: lead.edades.length, utm_source: lead.utm_source, utm_campaign: lead.utm_campaign });
         this._firma = '';
-        this.guardar(true);
+        // sendBeacon: el envío a la hoja sigue aunque el celular cambie a la app de WhatsApp.
+        this.guardar(true, true);
+        // Se abre en el mismo clic para que el navegador no lo bloquee. Si no se abre, queda el botón en la pantalla final.
+        if (WSP_NEXO) { try { window.open(wsp, '_blank', 'noopener'); } catch (err) {} }
         this.setState({ paso: 4 });
         try { document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
       },
